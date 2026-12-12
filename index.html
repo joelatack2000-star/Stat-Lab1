@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STAT LAB</title>
+<meta name="claude:search" content="STAT LAB is a dark navy football analytics dashboard with electric green highlights. It lists today’s fixtures with probability ratings for both teams to score, over 2.5 goals and match result, a five-fold top selections list, filters with percentage sliders, and a slip that multiplies rough odds. Real numbers come from football-data.co.uk CSV files that the visitor loads in the page; demo data shows until then.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0a1222;--panel:#141c2c;--panel2:#1b2538;--line:#27344b;--ink:#e9eef8;--mute:#8a99b3;--green:#2dff8a;--amber:#ffb830;--red:#ff5d6c;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Helvetica Neue",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 190px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 0 4px}
+.brand svg{flex:none}
+.brand b{font-size:1.45rem;letter-spacing:.14em;font-weight:800}
+.brand b span{color:var(--green)}
+.demo{display:inline-block;background:rgba(255,184,48,.14);color:var(--amber);border:1px solid rgba(255,184,48,.4);border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:700;letter-spacing:.08em}
+h2{font-size:1.3rem;margin:16px 0 2px;letter-spacing:.01em}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:.8rem;margin:6px 0 12px}
+.legend i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--mute)}
+.g .dot,.legend .g{background:var(--green)}.a .dot,.legend .a{background:var(--amber)}.r .dot,.legend .r{background:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.hd{display:flex;justify-content:space-between;color:var(--mute);font-size:.8rem}
+.hd b{color:var(--green);font-weight:700}
+.tm{font-size:1.1rem;font-weight:700;margin:6px 0 10px}
+.tm em{color:var(--mute);font-style:normal;font-weight:400;padding:0 6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;color:var(--ink);font:inherit;text-align:center;cursor:pointer;display:flex;flex-direction:column;gap:1px;align-items:center}
+.tile b{font-size:1.25rem;line-height:1.1}
+.tile .tl{color:var(--mute);font-size:.72rem}
+.tile .od{color:var(--mute);font-size:.75rem}
+.tile.g b{color:var(--green)}.tile.a b{color:var(--amber)}.tile.r b{color:var(--red)}
+.tile[aria-pressed="true"]{border-color:var(--green);background:rgba(45,255,138,.12);box-shadow:inset 0 0 0 1px var(--green)}
+.warn{margin-top:10px;background:rgba(255,184,48,.12);border-left:3px solid var(--amber);color:var(--amber);border-radius:6px;padding:6px 10px;font-size:.82rem}
+.ok{margin-top:8px;color:var(--mute);font-size:.78rem}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pick .tm{margin:0 0 2px;font-size:1rem}
+.pick small{color:var(--mute)}
+.big{font-size:1.4rem;font-weight:800;text-align:right;line-height:1.1}
+.big small{display:block;font-weight:400;font-size:.75rem}
+.add{border:1px solid var(--green);color:var(--green);background:none;border-radius:8px;padding:6px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;margin-top:6px}
+.add[aria-pressed="true"]{background:var(--green);color:var(--bg)}
+.combo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:1px solid var(--green);border-radius:14px;padding:12px;margin:10px 0;background:rgba(45,255,138,.07)}
+.combo b{font-size:1.6rem;color:var(--green)}
+label,.lab{display:block;font-weight:700;font-size:.88rem;margin:12px 0 5px}
+select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--mute);border-radius:99px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--green);color:var(--green)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-weight:700;font-size:.88rem}
+.sw button{width:50px;height:28px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;cursor:pointer}
+.sw button::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:left .15s}
+.sw button[aria-checked="true"]{background:var(--green)}.sw button[aria-checked="true"]::after{left:25px;background:var(--bg)}
+.empty{color:var(--mute);text-align:center;padding:26px 8px}
+p.note{color:var(--mute);font-size:.85rem}
+.alt .big,.alt .hd b{color:var(--amber)}
+#slip{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));padding:0 10px;z-index:20}
+#slip>div{max-width:560px;margin:0 auto;background:var(--panel2);border:1px solid var(--green);border-radius:14px;overflow:hidden}
+#sb{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--ink);font:inherit;padding:11px 14px;cursor:pointer;font-weight:700}
+#sb b{color:var(--green)}
+#sp{max-height:42vh;overflow:auto;padding:0 14px 12px;border-top:1px solid var(--line)}
+#sp[hidden]{display:none}
+.si{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.si button{background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
+.bn{position:fixed;left:0;right:0;bottom:0;background:rgba(10,18,34,.96);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:30}
+.bn a{flex:1;text-align:center;padding:9px 0 8px;color:var(--mute);text-decoration:none;font-size:.74rem;font-weight:600}
+.bn svg{display:block;margin:0 auto 2px}
+.bn a[aria-current="page"]{color:var(--green)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+section[hidden]{display:none}
+.fine{color:var(--mute);font-size:.78rem;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">
+<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><rect x="5" y="1" width="16" height="4" rx="2" fill="#27344b"/><path d="M7 5v22a6 6 0 0 0 12 0V5" fill="none" stroke="#2dff8a" stroke-width="2"/><path d="M7.5 20h11v7a5.5 5.5 0 0 1-11 0z" fill="#2dff8a" opacity=".22"/><circle cx="10.5" cy="29" r="2.6" fill="#e9eef8"/><circle cx="16" cy="26" r="2.2" fill="#e9eef8"/><circle cx="13" cy="22.5" r="1.8" fill="#e9eef8"/><circle cx="10.5" cy="29" r=".9" fill="#0a1222"/><circle cx="16" cy="26" r=".8" fill="#0a1222"/><circle cx="13" cy="22.5" r=".7" fill="#0a1222"/></svg>
+<b>STAT <span>LAB</span></b><span class="demo" id="db" style="margin-left:auto">DEMO DATA</span>
+</div>
+
+<section id="matches" hidden>
+<h2>Upcoming fixtures</h2>
+<p class="sub">Tap a rating to add it to your slip. Odds shown are rough, worked out from the percentage.</p>
+<div class="legend"><span><i class="g"></i>70% and over</span><span><i class="a"></i>55 to 69%</span><span><i class="r"></i>under 55%</span></div>
+<div class="card"><div class="lab" style="margin-top:0">Load real data</div><p class="note" id="dst" style="margin:4px 0 8px"></p><input id="fi" type="file" accept=".csv" multiple hidden><button class="add" id="fb" style="margin-top:0">Choose CSV files</button> <button class="chip" id="fr">Back to demo</button><p class="note">From football-data.co.uk, download the results files (E0, E1, E2, E3, EC, SC0, SC1, SC2, SC3) and fixtures.csv, then pick them all at once. Files stay in your browser.</p></div>
+<div id="fx"></div>
+<h2>Five-Fold Bankers</h2>
+<p class="sub">The five strongest trends in the demo data.</p>
+<div id="bk1"></div>
+</section>
+
+<section id="bankers" hidden>
+<h2>Five-Fold Bankers</h2>
+<p class="sub">Top trends, one per match, no more than two of the same type, 10 or more games of data.</p>
+<div id="bk2"></div>
+</section>
+
+<section id="filters" hidden>
+<h2>Filters</h2>
+<p class="sub">Choose a market and drag the slider to set a minimum percentage.</p>
+<div class="card">
+<label for="mk">Market</label><select id="mk"></select>
+<label for="mn">Minimum percentage: <span id="mnv"></span></label>
+<input id="mn" type="range" min="0" max="100" step="5" value="60">
+<div class="lab">Competitions</div><div class="chips" id="lg"></div>
+<div class="sw"><span>Hide matches with limited data</span><button id="sw" role="switch" aria-checked="true" aria-label="Hide matches with limited data"></button></div>
+</div>
+<p class="sub" id="cnt" aria-live="polite"></p>
+<div id="list"></div>
+</section>
+
+<section id="lab" hidden>
+<h2>The Lab</h2>
+<p class="sub">Long shots, plus how the numbers work.</p>
+<h2 style="font-size:1.1rem">Pocket change long shots</h2>
+<p class="note">Result plus both teams to score. These are low percentages by nature, so only play with money you can happily lose.</p>
+<div id="pk"></div>
+<h2 style="font-size:1.1rem">How it works</h2>
+<p class="note">Each percentage is how often something happened in a team’s recent home or away games, blended for both sides. Rough odds are estimated from that percentage and are not live bookmaker prices. Matches with fewer than 10 recent games are flagged.</p>
+<p class="note" id="dn">Everything here is demo data with made-up teams. Nothing is a prediction.</p>
+</section>
+
+<p class="fine">18+ only. Percentages show how often something happened in past matches. They are not predictions or guarantees, and any bet can lose. If gambling stops being fun, visit BeGambleAware.org.</p>
+</div>
+
+<div id="slip" hidden><div><button id="sb" aria-expanded="false"></button><div id="sp" hidden></div></div></div>
+
+<nav class="bn" aria-label="Pages">
+<a href="#matches" data-p="matches"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg>Matches</a>
+<a href="#bankers" data-p="bankers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Bankers</a>
+<a href="#filters" data-p="filters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</a>
+<a href="#lab" data-p="lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Lab</a>
+</nav>
+
+<script>
+const F=[
+["Demo Premier","Northbridge","Ashford Rovers","12:30",72,74,58,20,22,58,14],
+["Demo Premier","Kingsmere","Harbour Town","15:00",55,58,50,27,23,52,14],
+["Demo Premier","Eastvale","Redcliffe","17:30",66,69,54,23,23,60,13],
+["Demo Premier","Westham Park","Stonebridge","14:00",70,72,38,24,38,63,14],
+["Demo Championship","Millfield","Dunmore","15:00",60,64,52,26,22,49,12],
+["Demo Championship","Fenwick","Larkhill","15:00",48,51,40,30,30,45,12],
+["Demo Championship","Coalport","Marsh End","15:00",58,61,46,28,26,55,9],
+["Demo League One","Brackley Vale","Oakhurst","15:00",63,66,42,27,31,50,11],
+["Demo League Two","Thornby","Wickford Athletic","15:00",52,55,44,29,27,47,11],
+["Demo National","Ravenhill","Cobham Town","15:00",67,71,41,25,34,53,7],
+["Demo Scottish","Glenrock","Dunharrow","12:30",61,70,72,15,13,64,14],
+["Demo Scottish","Lochside","Craigmore","15:00",54,57,48,27,25,51,13]];
+const L={btts:"Both teams to score",o15:"Over 1.5 goals",o25:"Over 2.5 goals",c95:"Over 9.5 corners",hw:"Home win",dr:"Draw",aw:"Away win",hb:"Home win and BTTS",db:"Draw and BTTS",ab:"Away win and BTTS"};
+const cl=x=>Math.max(3,Math.min(97,Math.round(x)));
+const demo=F.map(([comp,h,a,ko,b,o,hw,dr,aw,c,n],i)=>({i,comp,h,a,ko,n,p:{btts:b,o15:cl(o+22),o25:o,c95:c,hw,dr,aw,hb:cl(hw*b/95),db:cl(dr*b/95),ab:cl(aw*b/95)}}));
+let D=demo,comps=[...new Set(demo.map(d=>d.comp))];
+const $=id=>document.getElementById(id);
+const conf=p=>p>=70?"g":p>=55?"a":"r";
+const odds=p=>Math.max(1.01,100/p*.92);
+const fx=x=>x.toFixed(2);
+const key=(d,k)=>d.i+":"+k;
+const slip=new Map();
+const st={mk:"btts",mn:60,lg:new Set(comps),hide:true};
+const best=d=>["hw","dr","aw"].reduce((a,k)=>d.p[k]>d.p[a]?k:a,"hw");
+const rl={hw:"Home",dr:"Draw",aw:"Away"};
+
+function tile(d,k,lab){const p=d.p[k],q=key(d,k);return `<button class="tile ${conf(p)}" data-add="${q}" aria-pressed="${slip.has(q)}"><span class="tl"><i class="dot"></i>${lab}</span><b>${p}%</b><span class="od">~${fx(odds(p))}</span></button>`}
+function card(d){const r=best(d);return `<div class="card"><div class="hd"><span>${d.comp}</span><b>${d.ko}</b></div><div class="tm">${d.h}<em>v</em>${d.a}</div><div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}</div>`}
+function pickRow(d,k,alt){const p=d.p[k],q=key(d,k);return `<div class="card ${alt?"alt":""}"><div class="pick"><div><div class="hd"><span>${d.comp}, ${d.ko}</span></div><div class="tm">${d.h} v ${d.a}</div><small>${L[k]}, ${d.n} games</small><br><button class="add" data-add="${q}" aria-pressed="${slip.has(q)}">${slip.has(q)?"Added":"Add to slip"}</button></div><div class="big ${conf(p)}">${p}%<small>~${fx(odds(p))}</small></div></div>${d.n<10?`<div class="warn">Limited data: ${d.n} recent games</div>`:""}</div>`}
+
+function bankers(){
+  const pool=["o15","btts","o25","hw","aw"],c=[],used={},seen=new Set(),pk=[];
+  D.filter(d=>d.n>=10).forEach(d=>pool.forEach(k=>c.push([d,k])));
+  c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
+  for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i)||(used[k]||0)>=2||d.p[k]<65)continue;seen.add(d.i);used[k]=(used[k]||0)+1;pk.push([d,k])}
+  const prod=pk.reduce((a,[d,k])=>a*d.p[k]/100,1);
+  const h=!pk.length?'<div class="empty">No picks meet the rules for this data.</div>':pk.map(([d,k])=>pickRow(d,k)).join("")+`<div class="combo"><span>Chance all ${pk.length} land together, going by these trends</span><b>${(prod*100).toFixed(0)}%</b></div><p class="note">Each is strong alone, but five multiplied together usually fall short.</p>`;
+  $("bk1").innerHTML=h;$("bk2").innerHTML=h;
+}
+function list(){
+  $("mnv").textContent=st.mn+"%";
+  const r=D.filter(d=>st.lg.has(d.comp)&&d.p[st.mk]>=st.mn&&(!st.hide||d.n>=10)).sort((a,b)=>b.p[st.mk]-a.p[st.mk]);
+  $("cnt").textContent=r.length+(r.length==1?" match":" matches")+" shown";
+  $("list").innerHTML=r.length?r.map(d=>pickRow(d,st.mk)).join(""):'<div class="empty">No matches meet these filters. Lower the percentage or switch a competition back on.</div>';
+}
+function pocket(){
+  const c=[],seen=new Set(),pk=[];
+  D.filter(d=>d.n>=10).forEach(d=>["hb","db","ab"].forEach(k=>c.push([d,k])));
+  c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
+  for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i))continue;seen.add(d.i);pk.push([d,k])}
+  $("pk").innerHTML=pk.map(([d,k])=>pickRow(d,k,true)).join("");
+}
+function slipUI(){
+  const it=[...slip.values()];$("slip").hidden=!it.length;
+  document.querySelectorAll("[data-add]").forEach(b=>{const on=slip.has(b.dataset.add);b.setAttribute("aria-pressed",on);if(b.classList.contains("add"))b.textContent=on?"Added":"Add to slip"});
+  if(!it.length){$("sp").hidden=true;return}
+  const o=it.reduce((a,[d,k])=>a*odds(d.p[k]),1),p=it.reduce((a,[d,k])=>a*d.p[k]/100,1)*100;
+  $("sb").innerHTML=`<span>Slip (${it.length}), rough odds <b>~${fx(o)}</b></span><span>${p.toFixed(0)}% together</span>`;
+  const same=new Set(it.map(([d])=>d.i)).size<it.length;
+  $("sp").innerHTML=it.map(([d,k])=>`<div class="si"><span>${d.h} v ${d.a}<br><small style="color:var(--mute)">${L[k]}, ${d.p[k]}%</small></span><span>~${fx(odds(d.p[k]))} <button data-add="${key(d,k)}" aria-label="Remove">Remove</button></span></div>`).join("")+(same?'<p class="note">Picks from the same match are linked, so a bookmaker would price them differently.</p>':"")+'<p class="note">Rough odds only. Not live bookmaker prices.</p><button class="chip" id="clr">Clear slip</button>';
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");
+  if(b){const [i,k]=b.dataset.add.split(":"),q=b.dataset.add;slip.has(q)?slip.delete(q):slip.set(q,[D[+i],k]);slipUI();return}
+  if(e.target.id=="clr"){slip.clear();slipUI()}
+});
+$("sb").onclick=()=>{const h=!$("sp").hidden;$("sp").hidden=h;$("sb").setAttribute("aria-expanded",!h)};
+
+$("mk").innerHTML=["btts","o15","o25","c95","hw","dr","aw"].map(k=>`<option value="${k}">${L[k]}</option>`).join("");
+$("lg").innerHTML=comps.map(l=>`<button class="chip" aria-pressed="true" data-l="${l}">${l}</button>`).join("");
+$("mk").onchange=e=>{st.mk=e.target.value;list();slipUI()};
+$("mn").oninput=e=>{st.mn=+e.target.value;list();slipUI()};
+$("sw").onclick=e=>{st.hide=!st.hide;e.currentTarget.setAttribute("aria-checked",st.hide);list();slipUI()};
+$("lg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=b.dataset.l;st.lg.has(l)?st.lg.delete(l):st.lg.add(l);b.setAttribute("aria-pressed",st.lg.has(l));list();slipUI()};
+function setData(x){D=x;comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);slip.clear();
+  $("lg").innerHTML=comps.map(l=>`<button class="chip" aria-pressed="true" data-l="${l}">${l}</button>`).join("");
+  $("fx").innerHTML=D.length?D.map(card).join(""):'<div class="empty">No fixtures to show yet.</div>';
+  bankers();pocket();list();slipUI()}
+
+const NM={E0:"Premier League",E1:"Championship",E2:"League One",E3:"League Two",EC:"National League",SC0:"Scottish Premiership",SC1:"Scottish Championship",SC2:"Scottish League One",SC3:"Scottish League Two"};
+const esc=s=>String(s).replace(/[&<>"']/g,"");
+const pd=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s||"");if(!m)return 0;let y=+m[3];if(y<100)y+=2000;return Date.UTC(y,+m[2]-1,+m[1])};
+function csv(t){const rows=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;
+    else if(c==","){r.push(f);f=""}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.length>1||r[0]!=="")rows.push(r);r=[]}
+    else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(k=>k.trim());
+  return rows.map(x=>{const o={};h.forEach((k,i)=>o[k]=(x[i]||"").trim());return o})}
+const store={res:new Map(),fix:new Map()};
+function save(){try{localStorage.setItem("statlab",JSON.stringify({r:[...store.res.values()],f:[...store.fix.values()]}))}catch(e){}}
+function restore(){try{const j=JSON.parse(localStorage.getItem("statlab")||"null");if(j){j.r.forEach(x=>store.res.set(x[0]+"|"+x[2]+"|"+x[3],x));j.f.forEach(x=>store.fix.set(x[0]+"|"+x[2]+"|"+x[3],x))}}catch(e){}}
+function ingest(t){csv(t).forEach(o=>{const dv=o.Div,d=pd(o.Date);if(!NM[dv]||!o.HomeTeam||!d)return;
+  const h=esc(o.HomeTeam),a=esc(o.AwayTeam),k=d+"|"+h+"|"+a,g=x=>o[x]!==undefined&&o[x]!==""?+o[x]:null;
+  if(o.FTHG!==undefined&&o.FTHG!==""&&o.FTAG!=="")store.res.set(k,[d,dv,h,a,+o.FTHG,+o.FTAG,g("HC"),g("AC")]);
+  else store.fix.set(k,[d,dv,h,a,o.Time||""])})}
+function build(){
+  const res=[...store.res.values()].sort((a,b)=>a[0]-b[0]),home={},away={};
+  res.forEach(([d,dv,h,a,hg,ag,hc,ac])=>{const m=[hg,ag,hc,ac];(home[h]=home[h]||[]).push(m);(away[a]=away[a]||[]).push(m)});
+  const n0=new Date(),t0=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());
+  let fx=[...store.fix.entries()].filter(([k,f])=>f[0]>=t0&&!store.res.has(k)).map(e=>e[1]);
+  const days=[...new Set(fx.map(f=>f[0]))].sort((a,b)=>a-b).slice(0,2);
+  fx=fx.filter(f=>days.includes(f[0])).sort((a,b)=>a[0]-b[0]||f2(a).localeCompare(f2(b)));
+  function f2(f){return f[4]||""}
+  const rate=(arr,f)=>arr.reduce((s,x)=>s+(f(x)?1:0),0)/arr.length*100;
+  return fx.map(([d,dv,h,a,t],i)=>{
+    const H=(home[h]||[]).slice(-10),A=(away[a]||[]).slice(-10),n=Math.min(H.length,A.length);
+    if(!n)return null;
+    const r=f=>cl((rate(H,f)+rate(A,f))/2);
+    const b=r(x=>x[0]>0&&x[1]>0),hw=r(x=>x[0]>x[1]),dr=r(x=>x[0]==x[1]),aw=r(x=>x[1]>x[0]);
+    const c=r(x=>x[2]!=null&&x[3]!=null&&x[2]+x[3]>9.5);
+    const day=new Date(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+    return {i,comp:NM[dv],h,a,ko:day+(t?" "+t:""),n,p:{btts:b,o15:r(x=>x[0]+x[1]>1),o25:r(x=>x[0]+x[1]>2),c95:c,hw,dr,aw,hb:cl(hw*b/95),db:cl(dr*b/95),ab:cl(aw*b/95)}}
+  }).filter(Boolean).map((d,i)=>(d.i=i,d))}
+function refresh(){
+  if(!store.res.size){setData(demo);$("db").textContent="DEMO DATA";$("dst").textContent="Showing demo data with made-up teams.";$("dn").textContent="Everything here is demo data with made-up teams. Nothing is a prediction.";return}
+  const r=build();setData(r);$("db").textContent="CSV DATA";
+  $("dst").textContent=store.res.size+" results and "+store.fix.size+" fixtures loaded. "+(r.length?"Showing the next "+r.length+" matches.":"No upcoming fixtures found. Add a current fixtures.csv.");
+  $("dn").textContent="Each percentage is the average of the home side’s last 10 home games and the away side’s last 10 away games, taken from the CSV files you loaded. Data from football-data.co.uk. Nothing is a prediction."}
+$("fb").onclick=()=>$("fi").click();
+$("fi").onchange=async e=>{for(const f of [...e.target.files])ingest(await f.text());save();e.target.value="";refresh()};
+$("fr").onclick=()=>{store.res.clear();store.fix.clear();try{localStorage.removeItem("statlab")}catch(e){}refresh()};
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{store.res.clear();store.fix.clear();j.r.forEach(x=>store.res.set(x[0]+"|"+x[2]+"|"+x[3],x));j.f.forEach(x=>store.fix.set(x[0]+"|"+x[2]+"|"+x[3],x));refresh();$("dst").textContent+=" Updated "+String(j.u).slice(0,10)+".";$("fb").parentElement.hidden=true}).catch(()=>{});
+restore();refresh();
+
+function route(){
+  const P=["matches","bankers","filters","lab"],h=location.hash.slice(1),p=P.includes(h)?h:"matches";
+  P.forEach(s=>$(s).hidden=s!=p);
+  document.querySelectorAll(".bn a").forEach(a=>a.dataset.p==p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
