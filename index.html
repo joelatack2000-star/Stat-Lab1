@@ -73,6 +73,39 @@ p.note{color:var(--mute);font-size:.85rem}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 section[hidden]{display:none}
 .fine{color:var(--mute);font-size:.78rem;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+
+details.lg{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.lg>summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+details.lg>summary::-webkit-details-marker{display:none}
+details.lg>summary small{color:var(--mute);font-weight:400}
+details.lg>summary::after{content:"+";color:var(--green);font-size:1.3rem;margin-left:10px}
+details.lg[open]>summary::after{content:"\2212"}
+details.lg .card{margin:8px;border-radius:12px}
+.fm{display:flex;gap:4px;align-items:center;margin:2px 0}
+.fm i{width:11px;height:11px;border-radius:50%;background:var(--mute);display:inline-block}
+.fm .W{background:var(--green)}.fm .L{background:var(--red)}.fm .D{background:#7d8798}
+.fm small{color:var(--mute);margin-left:6px;font-size:.74rem}
+.cp{border:1px solid var(--line);background:var(--panel2);color:var(--green);border-radius:6px;padding:1px 7px;font:inherit;font-size:.68rem;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:middle}
+.why{color:var(--mute);font-size:.8rem;margin:8px 0 0;line-height:1.4}
+.fin{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
+.fin b{font-size:1.5rem;letter-spacing:.06em}
+.tile.hit{border-color:var(--green);background:rgba(45,255,138,.16)}
+.tile.miss{border-color:var(--red);background:rgba(255,93,108,.14)}
+.tile:disabled{cursor:default;opacity:.95}
+.lnk{background:none;border:0;color:var(--green);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:6px 0 0}
+.dbar{display:flex;gap:8px;align-items:center;margin:4px 0 10px}
+.dbar button{flex:none;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer}
+.dbar input{flex:1;min-width:0;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;color-scheme:dark}
+#md{position:fixed;inset:0;background:var(--bg);z-index:40;overflow:auto;padding:12px 14px 40px}
+#md[hidden]{display:none}
+#md .in{max-width:560px;margin:0 auto}
+table.tb{width:100%;border-collapse:collapse;font-size:.82rem}
+table.tb th{color:var(--mute);font-weight:600;text-align:right;padding:5px 4px}
+table.tb td{padding:6px 4px;text-align:right;border-top:1px solid var(--line)}
+table.tb th:nth-child(2),table.tb td:nth-child(2){text-align:left}
+table.tb tr.me td{color:var(--green);font-weight:800}
+.rs{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem}
+.rs b.W{color:var(--green)}.rs b.L{color:var(--red)}.rs b.D{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -87,6 +120,7 @@ section[hidden]{display:none}
 <p class="sub">Tap a rating to add it to your slip. Odds shown are rough, worked out from the percentage.</p>
 <div class="legend"><span><i class="g"></i>70% and over</span><span><i class="a"></i>55 to 69%</span><span><i class="r"></i>under 55%</span></div>
 <div class="card"><div class="lab" style="margin-top:0">Load real data</div><p class="note" id="dst" style="margin:4px 0 8px"></p><input id="fi" type="file" accept=".csv" multiple hidden><button class="add" id="fb" style="margin-top:0">Choose CSV files</button> <button class="chip" id="fr">Back to demo</button><p class="note">From football-data.co.uk, download the results files (E0, E1, E2, E3, EC, SC0, SC1, SC2, SC3) and fixtures.csv, then pick them all at once. Files stay in your browser.</p></div>
+<div class="dbar"><button id="dp" aria-label="Previous day">&lsaquo;</button><input id="dd" type="date" aria-label="Pick a date"><button id="dn2" aria-label="Next day">&rsaquo;</button><button id="dt">Today</button></div>
 <div id="fx"></div>
 <h2>Five-Fold Bankers</h2>
 <p class="sub">The five strongest trends in the demo data.</p>
@@ -127,6 +161,7 @@ section[hidden]{display:none}
 <p class="fine">18+ only. Percentages show how often something happened in past matches. They are not predictions or guarantees, and any bet can lose. If gambling stops being fun, visit BeGambleAware.org.</p>
 </div>
 
+<div id="md" hidden><div class="in"><button class="chip" id="mc">&lsaquo; Back</button><div id="mb"></div></div></div>
 <div id="slip" hidden><div><button id="sb" aria-expanded="false"></button><div id="sp" hidden></div></div></div>
 
 <nav class="bn" aria-label="Pages">
@@ -164,13 +199,36 @@ const st={mk:"btts",mn:60,lg:new Set(comps),hide:true};
 const best=d=>["hw","dr","aw"].reduce((a,k)=>d.p[k]>d.p[a]?k:a,"hw");
 const rl={hw:"Home",dr:"Draw",aw:"Away"};
 
-function tile(d,k,lab){const p=d.p[k],q=key(d,k);return `<button class="tile ${conf(p)}" data-add="${q}" aria-pressed="${slip.has(q)}"><span class="tl"><i class="dot"></i>${lab}</span><b>${p}%</b><span class="od">~${fx(odds(p))}</span></button>`}
-function card(d){const r=best(d);return `<div class="card"><div class="hd"><span>${d.comp}</span><b>${d.ko}</b></div><div class="tm">${d.h}<em>v</em>${d.a}</div><div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}</div>`}
-function pickRow(d,k,alt){const p=d.p[k],q=key(d,k);return `<div class="card ${alt?"alt":""}"><div class="pick"><div><div class="hd"><span>${d.comp}, ${d.ko}</span></div><div class="tm">${d.h} v ${d.a}</div><small>${L[k]}, ${d.n} games</small><br><button class="add" data-add="${q}" aria-pressed="${slip.has(q)}">${slip.has(q)?"Added":"Add to slip"}</button></div><div class="big ${conf(p)}">${p}%<small>~${fx(odds(p))}</small></div></div>${d.n<10?`<div class="warn">Limited data: ${d.n} recent games</div>`:""}</div>`}
-
+const won={btts:d=>d.score[0]>0&&d.score[1]>0,o15:d=>d.score[0]+d.score[1]>1,o25:d=>d.score[0]+d.score[1]>2,hw:d=>d.score[0]>d.score[1],dr:d=>d.score[0]==d.score[1],aw:d=>d.score[1]>d.score[0],hb:d=>won.hw(d)&&won.btts(d),db:d=>won.dr(d)&&won.btts(d),ab:d=>won.aw(d)&&won.btts(d)};
+const res3=(d,k)=>d.score&&won[k]?(won[k](d)?"hit":"miss"):"";
+const locked=d=>started(d);
+function dots(f){return `<span class="fm">${f.map(x=>`<i class="${x.w}" title="${x.w} ${x.f}-${x.a} v ${x.o}"></i>`).join("")}</span>`}
+function tm(d,s){const tp=d.tp||{},ph=tp[d.h]?ord(tp[d.h].pos):"",pa=tp[d.a]?ord(tp[d.a].pos):"";
+  return `<div class="tm">${d.h} <button class="cp" data-cp="${d.h}">Copy</button><em>v</em>${d.a} <button class="cp" data-cp="${d.a}">Copy</button></div>`+
+  `<div class="fm">${dots(d.hf)}<small>${d.h.split(" ")[0]} ${ph}</small></div><div class="fm">${dots(d.af)}<small>${d.a.split(" ")[0]} ${pa}</small></div>`}
+function tile(d,k,lab){const p=d.p[k],q=key(d,k),r=res3(d,k),lk=locked(d);return `<button class="tile ${conf(p)} ${r}" ${lk?"disabled":`data-add="${q}" aria-pressed="${slip.has(q)}"`}><span class="tl"><i class="dot"></i>${lab}${r=="hit"?" \u2713":r=="miss"?" \u2717":""}</span><b>${p}%</b><span class="od">~${fx(odds(p))}</span></button>`}
+function card(d){const r=best(d),fin=d.score?`<div class="fin"><span class="hd">Full time</span><b>${d.score[0]} - ${d.score[1]}</b></div>`:"";
+  return `<div class="card"><div class="hd"><span>${d.comp}</span><b>${d.score?"FT":d.ko}</b></div>${tm(d)}${fin}<div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div><p class="why">${why(d,r)}</p>${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}<button class="lnk" data-md="${d.i}">Match details &rsaquo;</button></div>`}
+function pickRow(d,k,alt){const p=d.p[k],q=key(d,k),r=res3(d,k),lk=locked(d);return `<div class="card ${alt?"alt":""}"><div class="pick"><div><div class="hd"><span>${d.comp}, ${d.score?"FT "+d.score[0]+"-"+d.score[1]:d.ko}</span></div>${tm(d)}<small>${L[k]}, ${d.n} games${r=="hit"?" \u2713 won":r=="miss"?" \u2717 lost":""}</small><br>${lk?`<small>Kicked off</small>`:`<button class="add" data-add="${q}" aria-pressed="${slip.has(q)}">${slip.has(q)?"Added":"Add to slip"}</button>`}</div><div class="big ${conf(p)}">${p}%<small>~${fx(odds(p))}</small></div></div><p class="why">${why(d,k)}</p><button class="lnk" data-md="${d.i}">Match details &rsaquo;</button>${d.n<10?`<div class="warn">Limited data: ${d.n} recent games</div>`:""}</div>`}
+let curDay=0;
+function showDay(){const days=[...new Set(D.map(d=>d.day))].sort((a,b)=>a-b),now=new Date(),t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  if(!curDay||!days.includes(curDay)){curDay=days.filter(x=>x>=t0)[0]||days[days.length-1]||t0}
+  $("dd").value=iso(curDay);
+  const m=mine(),g={};m.forEach(d=>(g[d.comp]=g[d.comp]||[]).push(d));
+  const ks=Object.keys(g).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
+  $("fx").innerHTML=ks.length?ks.map((k,n)=>`<details class="lg" ${n==0?"open":""}><summary><span>${k}</span><small>${g[k].length} ${g[k].length==1?"match":"matches"}</small></summary>${g[k].map(card).join("")}</details>`).join(""):'<div class="empty">No fixtures on this date. Try another day.</div>'}
+function detail(i){const d=D.find(x=>x.i==i);if(!d)return;
+  const tb=table([...store.res.values()],d.dv,d.day,seasonStart(d.day)),rowf=f=>f.map(x=>`<div class="rs"><span>${iso(x.d).slice(5)} ${x.h?"v":"@"} ${x.o}</span><b class="${x.w}">${x.f}-${x.a} ${x.w}</b></div>`).join("")||'<p class="note">No games yet.</p>';
+  const form=(t)=>formOf([...store.res.values()],t,d.day,d.dv,6).reverse();
+  const rows=tb.map(o=>`<tr class="${o.t==d.h||o.t==d.a?"me":""}"><td>${o.pos}</td><td>${o.t}</td><td>${o.p}</td><td>${o.gf-o.ga}</td><td>${o.pts}</td></tr>`).join("");
+  $("mb").innerHTML=`<h2>${d.h} v ${d.a}</h2><p class="sub">${d.comp}, ${d.score?"FT "+d.score[0]+"-"+d.score[1]:d.ko||iso(d.day)}</p>
+  <div class="card"><div class="tm">${d.h} <button class="cp" data-cp="${d.h}">Copy</button></div>${rowf(form(d.h))}</div>
+  <div class="card"><div class="tm">${d.a} <button class="cp" data-cp="${d.a}">Copy</button></div>${rowf(form(d.a))}</div>
+  <div class="card"><div class="lab" style="margin-top:0">${d.comp} table</div><table class="tb"><tr><th>#</th><th>Team</th><th>P</th><th>GD</th><th>Pts</th></tr>${rows}</table></div>`;
+  $("md").hidden=false;$("md").scrollTop=0}
 function bankers(){
   const pool=["o15","btts","o25","hw","aw"],c=[],used={},seen=new Set(),pk=[];
-  D.filter(d=>d.n>=10).forEach(d=>pool.forEach(k=>c.push([d,k])));
+  D.filter(d=>d.n>=10&&!started(d)).forEach(d=>pool.forEach(k=>c.push([d,k])));
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
   for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i)||(used[k]||0)>=2||d.p[k]<65)continue;seen.add(d.i);used[k]=(used[k]||0)+1;pk.push([d,k])}
   const prod=pk.reduce((a,[d,k])=>a*d.p[k]/100,1);
@@ -179,13 +237,13 @@ function bankers(){
 }
 function list(){
   $("mnv").textContent=st.mn+"%";
-  const r=D.filter(d=>st.lg.has(d.comp)&&d.p[st.mk]>=st.mn&&(!st.hide||d.n>=10)).sort((a,b)=>b.p[st.mk]-a.p[st.mk]);
+  const r=D.filter(d=>!started(d)&&st.lg.has(d.comp)&&d.p[st.mk]>=st.mn&&(!st.hide||d.n>=10)).sort((a,b)=>b.p[st.mk]-a.p[st.mk]);
   $("cnt").textContent=r.length+(r.length==1?" match":" matches")+" shown";
   $("list").innerHTML=r.length?r.map(d=>pickRow(d,st.mk)).join(""):'<div class="empty">No matches meet these filters. Lower the percentage or switch a competition back on.</div>';
 }
 function pocket(){
   const c=[],seen=new Set(),pk=[];
-  D.filter(d=>d.n>=10).forEach(d=>["hb","db","ab"].forEach(k=>c.push([d,k])));
+  D.filter(d=>d.n>=10&&!started(d)).forEach(d=>["hb","db","ab"].forEach(k=>c.push([d,k])));
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
   for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i))continue;seen.add(d.i);pk.push([d,k])}
   $("pk").innerHTML=pk.map(([d,k])=>pickRow(d,k,true)).join("");
@@ -214,64 +272,68 @@ $("sw").onclick=e=>{st.hide=!st.hide;e.currentTarget.setAttribute("aria-checked"
 $("lg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=b.dataset.l;st.lg.has(l)?st.lg.delete(l):st.lg.add(l);b.setAttribute("aria-pressed",st.lg.has(l));list();slipUI()};
 function setData(x){D=x;comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);slip.clear();
   $("lg").innerHTML=comps.map(l=>`<button class="chip" aria-pressed="true" data-l="${l}">${l}</button>`).join("");
-  $("fx").innerHTML=D.length?D.map(card).join(""):'<div class="empty">No fixtures to show yet.</div>';
-  bankers();pocket();list();slipUI()}
-
+  showDay();bankers();pocket();list();slipUI()}
 const NM={E0:"Premier League",E1:"Championship",E2:"League One",E3:"League Two",EC:"National League",SC0:"Scottish Premiership",SC1:"Scottish Championship",SC2:"Scottish League One",SC3:"Scottish League Two"};
+const ORD=Object.values(NM);
 const esc=s=>String(s).replace(/[&<>"']/g,"");
 const pd=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(s||"");if(!m)return 0;let y=+m[3];if(y<100)y+=2000;return Date.UTC(y,+m[2]-1,+m[1])};
-function csv(t){const rows=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
-  for(let i=0;i<t.length;i++){const c=t[i];
-    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
-    else if(c=='"')q=true;
-    else if(c==","){r.push(f);f=""}
-    else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.length>1||r[0]!=="")rows.push(r);r=[]}
-    else f+=c}
-  if(f!==""||r.length){r.push(f);rows.push(r)}
-  const h=(rows.shift()||[]).map(k=>k.trim());
-  return rows.map(x=>{const o={};h.forEach((k,i)=>o[k]=(x[i]||"").trim());return o})}
 const store={res:new Map(),fix:new Map()};
-function save(){try{localStorage.setItem("statlab",JSON.stringify({r:[...store.res.values()],f:[...store.fix.values()]}))}catch(e){}}
-function restore(){try{const j=JSON.parse(localStorage.getItem("statlab")||"null");if(j){j.r.forEach(x=>store.res.set(x[0]+"|"+x[2]+"|"+x[3],x));j.f.forEach(x=>store.fix.set(x[0]+"|"+x[2]+"|"+x[3],x))}}catch(e){}}
-function ingest(t){csv(t).forEach(o=>{const dv=o.Div,d=pd(o.Date);if(!NM[dv]||!o.HomeTeam||!d)return;
-  const h=esc(o.HomeTeam),a=esc(o.AwayTeam),k=d+"|"+h+"|"+a,g=x=>o[x]!==undefined&&o[x]!==""?+o[x]:null;
-  if(o.FTHG!==undefined&&o.FTHG!==""&&o.FTAG!=="")store.res.set(k,[d,dv,h,a,+o.FTHG,+o.FTAG,g("HC"),g("AC")]);
-  else store.fix.set(k,[d,dv,h,a,o.Time||""])})}
+function ingestJSON(j){store.res.clear();store.fix.clear();j.r.forEach(x=>store.res.set(x[0]+"|"+x[2]+"|"+x[3],x));j.f.forEach(x=>store.fix.set(x[0]+"|"+x[2]+"|"+x[3],x))}
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const rate=(a,f)=>a.reduce((s,x)=>s+(f(x)?1:0),0)/a.length*100;
+function pct(H,A){const r=f=>cl((rate(H,f)+rate(A,f))/2),b=r(x=>x[0]>0&&x[1]>0),hw=r(x=>x[0]>x[1]),dr=r(x=>x[0]==x[1]),aw=r(x=>x[1]>x[0]);
+  return {btts:b,o15:r(x=>x[0]+x[1]>1),o25:r(x=>x[0]+x[1]>2),c95:r(x=>x[2]!=null&&x[3]!=null&&x[2]+x[3]>9.5),hw,dr,aw,hb:cl(hw*b/95),db:cl(dr*b/95),ab:cl(aw*b/95)}}
+function hist(res,team,before,dv){return res.filter(r=>r[0]<before&&r[1]==dv&&(r[2]==team||r[3]==team)).sort((a,b)=>a[0]-b[0])}
+function formOf(res,team,before,dv,n){return hist(res,team,before,dv).slice(-n).map(r=>{const h=r[2]==team,f=h?r[4]:r[5],a=h?r[5]:r[4];return {d:r[0],o:h?r[3]:r[2],h,f,a,w:f>a?"W":f<a?"L":"D"}})}
+function table(res,dv,before,season){const T={};res.filter(r=>r[1]==dv&&r[0]<before&&r[0]>=season).forEach(r=>{[[r[2],r[4],r[5]],[r[3],r[5],r[4]]].forEach(([t,f,a])=>{const o=T[t]=T[t]||{t,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};o.p++;o.gf+=f;o.ga+=a;if(f>a){o.w++;o.pts+=3}else if(f==a){o.d++;o.pts++}else o.l++})});
+  return Object.values(T).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf).map((o,i)=>(o.pos=i+1,o))}
+function seasonStart(t){const d=new Date(t),y=d.getUTCMonth()>=6?d.getUTCFullYear():d.getUTCFullYear()-1;return Date.UTC(y,6,1)}
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:n%10<4?n%10:0]||"th");
+function streak(f){let n=0;for(let i=f.length-1;i>=0&&f[i].w==f[f.length-1].w;i--)n++;return {n,w:f.length?f[f.length-1].w:""}}
+function why(d,k){const pr=d.p[k],hf=d.hf,af=d.af,tp=d.tp||{},hp=(tp[d.h]||{}).pos,ap=(tp[d.a]||{}).pos,sz=Object.keys(tp).length;
+  const hs=streak(hf),as=streak(af),W=f=>f.filter(x=>x.w=="W").length,G=f=>f.reduce((s,x)=>s+x.f+x.a,0)/Math.max(1,f.length);
+  const bt=f=>f.filter(x=>x.f>0&&x.a>0).length,o2=f=>f.filter(x=>x.f+x.a>2).length,L=f=>f.length;
+  const pos=hp&&ap?` ${d.h} are ${ord(hp)} and ${d.a} are ${ord(ap)} of ${sz}.`:"";
+  let t="";
+  if(k=="hw"||k=="hb")t=`${d.h} have won ${W(hf)} of their last ${L(hf)}`+(hs.w=="W"&&hs.n>=3?` and are on a run of ${hs.n} wins`:"")+`, while ${d.a} have won ${W(af)} of ${L(af)}`+(as.w=="L"&&as.n>=3?` and have lost ${as.n} in a row`:"")+`.${pos}`;
+  else if(k=="aw"||k=="ab")t=`${d.a} have won ${W(af)} of their last ${L(af)}`+(as.w=="W"&&as.n>=3?` and are on a run of ${as.n} wins`:"")+`, while ${d.h} have won ${W(hf)} of ${L(hf)}`+(hs.w=="L"&&hs.n>=3?` and have lost ${hs.n} in a row`:"")+`.${pos}`;
+  else if(k=="dr"||k=="db")t=`${d.h} have drawn ${hf.filter(x=>x.w=="D").length} of their last ${L(hf)} and ${d.a} ${af.filter(x=>x.w=="D").length} of ${L(af)}.${pos}`;
+  else if(k=="btts")t=`Both teams scored in ${bt(hf)} of ${d.h}'s last ${L(hf)} and ${bt(af)} of ${d.a}'s last ${L(af)}.`;
+  else if(k=="o25"||k=="o15")t=`${k=="o25"?"Over 2.5":"Over 1.5"} goals landed in ${(k=="o25"?o2:f=>f.filter(x=>x.f+x.a>1).length)(hf)} of ${d.h}'s last ${L(hf)} and ${(k=="o25"?o2:f=>f.filter(x=>x.f+x.a>1).length)(af)} of ${d.a}'s last ${L(af)}. They average ${((G(hf)+G(af))/2).toFixed(1)} goals a game between them.`;
+  else t=`Based on how often this happened across both teams' recent games.`;
+  return t+(d.n<10?" Limited data, so treat with caution.":"")}
 function build(){
-  const res=[...store.res.values()].sort((a,b)=>a[0]-b[0]),home={},away={};
-  res.forEach(([d,dv,h,a,hg,ag,hc,ac])=>{const m=[hg,ag,hc,ac];(home[h]=home[h]||[]).push(m);(away[a]=away[a]||[]).push(m)});
-  const n0=new Date(),t0=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());
-  let fx=[...store.fix.entries()].filter(([k,f])=>f[0]>=t0&&!store.res.has(k)).map(e=>e[1]);
-  const days=[...new Set(fx.map(f=>f[0]))].sort((a,b)=>a-b).slice(0,2);
-  fx=fx.filter(f=>days.includes(f[0])).sort((a,b)=>a[0]-b[0]||f2(a).localeCompare(f2(b)));
-  function f2(f){return f[4]||""}
-  const rate=(arr,f)=>arr.reduce((s,x)=>s+(f(x)?1:0),0)/arr.length*100;
-  return fx.map(([d,dv,h,a,t],i)=>{
-    const H=(home[h]||[]).slice(-10),A=(away[a]||[]).slice(-10),n=Math.min(H.length,A.length);
-    if(!n)return null;
-    const r=f=>cl((rate(H,f)+rate(A,f))/2);
-    const b=r(x=>x[0]>0&&x[1]>0),hw=r(x=>x[0]>x[1]),dr=r(x=>x[0]==x[1]),aw=r(x=>x[1]>x[0]);
-    const c=r(x=>x[2]!=null&&x[3]!=null&&x[2]+x[3]>9.5);
-    const day=new Date(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
-    return {i,comp:NM[dv],h,a,ko:day+(t?" "+t:""),n,p:{btts:b,o15:r(x=>x[0]+x[1]>1),o25:r(x=>x[0]+x[1]>2),c95:c,hw,dr,aw,hb:cl(hw*b/95),db:cl(dr*b/95),ab:cl(aw*b/95)}}
-  }).filter(Boolean).map((d,i)=>(d.i=i,d))}
+  const res=[...store.res.values()].sort((a,b)=>a[0]-b[0]),now=Date.now(),days=new Set(),out=[];
+  const mk=(dv,h,a,t,d,score,n)=>{const before=d,hr=hist(res,h,before,dv).filter(r=>r[2]==h).slice(-10).map(r=>[r[4],r[5],r[6],r[7]]),ar=hist(res,a,before,dv).filter(r=>r[3]==a).slice(-10).map(r=>[r[4],r[5],r[6],r[7]]);
+    const nn=Math.min(hr.length,ar.length);if(!nn)return null;
+    const tp={};table(res,dv,before,seasonStart(d)).forEach(o=>tp[o.t]=o);
+    return {comp:NM[dv],dv,h,a,ko:t||"",day:d,n:nn,p:pct(hr,ar),score,hf:formOf(res,h,before,dv,5),af:formOf(res,a,before,dv,5),tp}};
+  store.res.forEach(r=>{const o=mk(r[1],r[2],r[3],"",r[0],[r[4],r[5]]);if(o)out.push(o)});
+  store.fix.forEach((f,k)=>{if(store.res.has(k))return;const o=mk(f[1],f[2],f[3],f[4],f[0],null);if(o)out.push(o)});
+  out.sort((a,b)=>a.day-b.day||ORD.indexOf(a.comp)-ORD.indexOf(b.comp)||a.ko.localeCompare(b.ko));
+  return out.map((d,i)=>(d.i=i,d))}
+function started(d){if(d.score)return true;const m=/^(\d{1,2}):(\d{2})$/.exec(d.ko||"");const t=d.day+(m?(+m[1]*60+ +m[2])*60000:0);return Date.now()>=t+(m?0:86400000)}
+const mine=()=>D.filter(d=>d.day==curDay);
 function refresh(){
-  if(!store.res.size){setData(demo);$("db").textContent="DEMO DATA";$("dst").textContent="Showing demo data with made-up teams.";$("dn").textContent="Everything here is demo data with made-up teams. Nothing is a prediction.";return}
+  if(!store.res.size){D=demo.map(d=>({...d,day:Date.UTC(2026,11,12),score:null,hf:[],af:[],tp:{}}));$("db").textContent="DEMO DATA";$("dst").textContent="Showing demo data with made-up teams.";$("dn").textContent="Demo data with made-up teams. Nothing is a prediction.";comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);showDay();bankers();pocket();list();slipUI();return}
   const r=build();setData(r);$("db").textContent="CSV DATA";
-  $("dst").textContent=store.res.size+" results and "+store.fix.size+" fixtures loaded. "+(r.length?"Showing the next "+r.length+" matches.":"No upcoming fixtures found. Add a current fixtures.csv.");
-  $("dn").textContent="Each percentage is the average of the home side’s last 10 home games and the away side’s last 10 away games, taken from the CSV files you loaded. Data from football-data.co.uk. Nothing is a prediction."}
-$("fb").onclick=()=>$("fi").click();
-$("fi").onchange=async e=>{for(const f of [...e.target.files])ingest(await f.text());save();e.target.value="";refresh()};
-$("fr").onclick=()=>{store.res.clear();store.fix.clear();try{localStorage.removeItem("statlab")}catch(e){}refresh()};
-fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{store.res.clear();store.fix.clear();j.r.forEach(x=>store.res.set(x[0]+"|"+x[2]+"|"+x[3],x));j.f.forEach(x=>store.fix.set(x[0]+"|"+x[2]+"|"+x[3],x));refresh();$("dst").textContent+=" Updated "+String(j.u).slice(0,10)+".";$("fb").parentElement.hidden=true}).catch(()=>{});
-restore();refresh();
-
+  $("dst").textContent=store.res.size+" results loaded.";
+  $("dn").textContent="Each percentage averages the home side's last 10 home games and the away side's last 10 away games, using only games played before that match. Form dots show the last 5 results, newest on the right. Data from football-data.co.uk. Nothing is a prediction."}
+const step=n=>{const ds=[...new Set(D.map(d=>d.day))].sort((a,b)=>a-b),i=ds.indexOf(curDay),j=Math.min(ds.length-1,Math.max(0,i+n));if(ds.length){curDay=ds[j];showDay()}};
+$("dp").onclick=()=>step(-1);$("dn2").onclick=()=>step(1);
+$("dt").onclick=()=>{curDay=0;showDay()};
+$("dd").onchange=e=>{const t=Date.parse(e.target.value);if(!t)return;const ds=[...new Set(D.map(d=>d.day))];curDay=ds.includes(t)?t:t;showDay()};
+$("mc").onclick=()=>{$("md").hidden=true};
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-cp]");if(c){const t=c.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy")}catch(_){}x.remove()});c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1200);return}
+  const m=e.target.closest("[data-md]");if(m)detail(m.dataset.md)});
+$("fi").hidden=true;$("fb").parentElement.hidden=true;
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{ingestJSON(j);refresh();$("dst").textContent+=" Updated "+String(j.u).slice(0,16).replace("T"," ")+" UTC."}).catch(()=>refresh());
 function route(){
   const P=["matches","bankers","filters","lab"],h=location.hash.slice(1),p=P.includes(h)?h:"matches";
   P.forEach(s=>$(s).hidden=s!=p);
   document.querySelectorAll(".bn a").forEach(a=>a.dataset.p==p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  window.scrollTo(0,0);
-}
+  window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 </script>
 </body>
