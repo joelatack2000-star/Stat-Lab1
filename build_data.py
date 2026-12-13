@@ -31,7 +31,7 @@ today = dt.date.today()
 y = today.year if today.month >= 7 else today.year - 1
 res, fix = {}, {}
 
-for yr in (y, y - 1):
+for yr in (y, y - 1, y - 2):
     code = "%02d%02d" % (yr % 100, (yr + 1) % 100)
     for lg in LG:
         try:
@@ -62,7 +62,7 @@ except Exception as e:
 if not res:
     sys.exit("No results downloaded; leaving data.json unchanged")
 
-out = {"u": dt.datetime.utcnow().isoformat(), "r": list(res.values()), "f": list(fix.values())}
+out = {"u": dt.datetime.utcnow().isoformat(), "y": y, "r": sorted(res.values()), "f": sorted(fix.values())}
 with open("data.json", "w") as f:
     json.dump(out, f, separators=(",", ":"))
 print(len(res), "results,", len(fix), "fixtures")
