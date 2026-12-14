@@ -187,6 +187,7 @@ a.add{display:inline-block;text-decoration:none}
 .scp{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
 .scp small{display:block;color:var(--mute);font-size:.75rem}
 .tb.m th:nth-child(2),.tb.m td:nth-child(2){text-align:right}.tb.m th:first-child,.tb.m td:first-child{text-align:left}
+.st1{grid-template-columns:1fr}
 .sch2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 </head>
@@ -212,36 +213,25 @@ a.add{display:inline-block;text-decoration:none}
 <h2>Five-Fold Bankers</h2>
 <p class="sub">Top trends, one per match, no more than two of the same type, 10 or more games of data.</p>
 <div class="dbar" data-bar></div>
-<div id="rec"></div>
+<div id="scs"></div>
 <div id="bk2"></div>
+<div id="sc"></div>
 </section>
 
 <section id="filters" hidden>
 <h2>Filters</h2>
-<p class="sub">Choose a market and drag the slider to set a minimum percentage.</p>
+<p class="sub">Choose a market, or Best tip, and drag the slider to set a minimum percentage.</p>
 <div class="dbar" data-bar></div>
 <div class="card">
 <label for="mk">Market</label><select id="mk"></select>
 <label for="mn">Minimum percentage: <span id="mnv"></span></label>
 <input id="mn" type="range" min="0" max="100" step="5" value="60">
+<div class="sw" id="bow"><span>Only where it is the game's best tip</span><button id="bo" role="switch" aria-checked="false" aria-label="Only where it is the game's best tip"></button></div>
 <div class="lab">Competitions</div><div class="chips" id="lg"></div>
 <div class="sw"><span>Hide matches with limited data</span><button id="sw" role="switch" aria-checked="true" aria-label="Hide matches with limited data"></button></div>
 </div>
 <p class="sub" id="cnt" aria-live="polite"></p>
 <div id="list"></div>
-</section>
-
-<section id="lab" hidden>
-<h2>The Lab</h2>
-<p class="sub">The Bankers scorecard, long shots, and how the numbers work.</p>
-<div id="sc"></div>
-<div class="dbar" data-bar></div>
-<h2 style="font-size:1.1rem">Pocket change long shots</h2>
-<p class="note">Result plus both teams to score. These are low percentages by nature, so only play with money you can happily lose.</p>
-<div id="pk"></div>
-<h2 style="font-size:1.1rem">How it works</h2>
-<p class="note">Each percentage is how often something happened in a team’s recent home or away games, blended for both sides. Odds without a ~ are bookmaker prices taken from the data files. Where none is available, a ~ estimate is used: the percentage is pulled halfway towards the league average, because ten games is a small sample, then a bookmaker margin is taken off. Estimates will not match real prices, especially for both teams to score. Matches with fewer than 10 recent games are flagged.</p>
-<p class="note" id="dn">Everything here is demo data with made-up teams. Nothing is a prediction.</p>
 </section>
 
 <section id="live" hidden>
@@ -259,6 +249,8 @@ a.add{display:inline-block;text-decoration:none}
 <section id="settings" hidden>
 <h2>Settings</h2>
 <div id="stg"></div>
+<details class="lg"><summary><span>How the numbers work</span></summary><div style="padding:4px 14px 14px"><p class="note">Each percentage is how often something happened in a team’s recent home or away games, blended for both sides. Odds without a ~ are bookmaker prices taken from the data files. Where none is available, a ~ estimate is used: the percentage is pulled halfway towards the league average, because ten games is a small sample, then a bookmaker margin is taken off. Estimates will not match real prices, especially for both teams to score. Matches with fewer than 10 recent games are flagged.</p>
+<p class="note" id="dn">Everything here is demo data with made-up teams. Nothing is a prediction.</p></div></details>
 </section>
 
 <p class="fine">18+ only. Percentages show how often something happened in past matches. They are not predictions or guarantees, and any bet can lose. If gambling stops being fun, visit BeGambleAware.org.</p>
@@ -272,11 +264,10 @@ a.add{display:inline-block;text-decoration:none}
 <a href="#live" data-p="live"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10"/></svg>Live</a>
 <a href="#bankers" data-p="bankers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Bankers</a>
 <a href="#filters" data-p="filters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</a>
-<a href="#lab" data-p="lab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Lab</a>
 <a href="#favs" data-p="favs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favourites</a>
 </nav>
 <div id="toast" hidden></div>
-<div class="ov" id="inf" hidden><div><div class="fin"><b style="font-size:1.15rem">Tips explained</b><button class="chip" data-close>Close</button></div><p class="note" style="margin:0 0 4px">The percentage is how often it happened in the two teams' recent games. Odds without a ~ are bookmaker prices from the data; a ~ is our estimate. Green chip: it landed. Red: it missed.</p><div class="exh">Match result (1X2)</div><div class="ex"><b>1</b><span>Home team wins</span></div><div class="ex"><b>X</b><span>Draw</span></div><div class="ex"><b>2</b><span>Away team wins</span></div><div class="ex"><b>H1</b><span>Home wins by at least 2 goals</span></div><div class="ex"><b>H2</b><span>Away wins by at least 2 goals</span></div><div class="exh">Double chance</div><div class="ex"><b>1X</b><span>Home team wins or draw</span></div><div class="ex"><b>X2</b><span>Away team wins or draw</span></div><div class="exh">Both teams to score</div><div class="ex"><b>BTTS</b><span>Both teams score</span></div><div class="ex"><b>No BTTS</b><span>At least one team does not score</span></div><div class="exh">Total goals</div><div class="ex"><b>O1.5</b><span>At least 2 goals</span></div><div class="ex"><b>O2.5</b><span>At least 3 goals</span></div><div class="ex"><b>O3.5</b><span>At least 4 goals</span></div><div class="ex"><b>U1.5</b><span>Maximum 1 goal</span></div><div class="ex"><b>U2.5</b><span>Maximum 2 goals</span></div><div class="ex"><b>U3.5</b><span>Maximum 3 goals</span></div><div class="ex"><b>U4.5</b><span>Maximum 4 goals</span></div><div class="exh">Team goals</div><div class="ex"><b>HS</b><span>Home team scores</span></div><div class="ex"><b>AS</b><span>Away team scores</span></div><div class="ex"><b>HS2+</b><span>Home team scores 2 or more</span></div><div class="ex"><b>AS2+</b><span>Away team scores 2 or more</span></div><p class="note">Stats only. Nothing here is a prediction or a guarantee.</p></div></div>
+<div class="ov" id="inf" hidden><div><div class="fin"><b style="font-size:1.15rem">Tips explained</b><button class="chip" data-close>Close</button></div><p class="note" style="margin:0 0 4px">The percentage is how often it happened in the two teams' recent games. Odds without a ~ are bookmaker prices from the data; a ~ is our estimate. Green chip: it landed. Red: it missed. A recommended tip is a pick at 70% or more, or one of the day\'s five Bankers.</p><div class="exh">Match result (1X2)</div><div class="ex"><b>1</b><span>Home team wins</span></div><div class="ex"><b>X</b><span>Draw</span></div><div class="ex"><b>2</b><span>Away team wins</span></div><div class="ex"><b>H1</b><span>Home wins by at least 2 goals</span></div><div class="ex"><b>H2</b><span>Away wins by at least 2 goals</span></div><div class="exh">Double chance</div><div class="ex"><b>1X</b><span>Home team wins or draw</span></div><div class="ex"><b>X2</b><span>Away team wins or draw</span></div><div class="exh">Both teams to score</div><div class="ex"><b>BTTS</b><span>Both teams score</span></div><div class="ex"><b>No BTTS</b><span>At least one team does not score</span></div><div class="exh">Total goals</div><div class="ex"><b>O1.5</b><span>At least 2 goals</span></div><div class="ex"><b>O2.5</b><span>At least 3 goals</span></div><div class="ex"><b>O3.5</b><span>At least 4 goals</span></div><div class="ex"><b>U1.5</b><span>Maximum 1 goal</span></div><div class="ex"><b>U2.5</b><span>Maximum 2 goals</span></div><div class="ex"><b>U3.5</b><span>Maximum 3 goals</span></div><div class="ex"><b>U4.5</b><span>Maximum 4 goals</span></div><div class="exh">Team goals</div><div class="ex"><b>HS</b><span>Home team scores</span></div><div class="ex"><b>AS</b><span>Away team scores</span></div><div class="ex"><b>HS2+</b><span>Home team scores 2 or more</span></div><div class="ex"><b>AS2+</b><span>Away team scores 2 or more</span></div><p class="note">Stats only. Nothing here is a prediction or a guarantee.</p></div></div>
 
 <script>
 const F=[
@@ -333,7 +324,7 @@ function fx(x){
   return x.toFixed(2)}
 const key=(d,k)=>d.i+":"+k;
 const slip=new Map();
-const st={mk:"btts",mn:60,lg:new Set(comps),hide:true};
+const st={mk:"best",mn:60,bo:false,lg:new Set(comps),hide:true};
 const best=d=>["hw","dr","aw"].reduce((a,k)=>d.p[k]>d.p[a]?k:a,"hw");
 const rl={hw:"Home",dr:"Draw",aw:"Away"};
 
@@ -357,25 +348,36 @@ function recap(d){const ks=MG.flatMap(g=>g[1]).filter(k=>d.p[k]!=null&&won[k]),W
   return `<div class="lab">What happened: ${W.length} landed</div><div class="rcs">${W.map(k=>ch(k,"y")).join("")}</div><div class="lab">Did not land: ${X.length}</div><div class="rcs">${X.map(k=>ch(k,"n")).join("")}</div><p class="note" style="margin:4px 0 0">Percentages are what the form said before kick-off.</p>`}
 function more(d){if(d.p.u25==null)return"";return `<details class="mm"><summary>More outcomes</summary>${MG.map(([t,ks])=>`<div class="lab">${t}</div><div class="tiles">${ks.filter(k=>d.p[k]!=null).map(k=>tile(d,k,SH[k])).join("")}</div>`).join("")}</details>`}
 const card=d=>wrap(card0(d),LK.has(d.i));
+let bkDay={},pastAll=false;
+function bankKey(d){if(!(d.day in bkDay))bkDay[d.day]=new Map(bankPicks(D.filter(x=>x.day==d.day)).map(([x,k])=>[x.i,k]));return bkDay[d.day].get(d.i)}
+function tipsOf(d){if(d.n<10)return[];const set=new Set(["btts","o25",best(d)].filter(k=>d.p[k]>=70)),b=bankKey(d);if(b)set.add(b);return[...set]}
+function tipsRow(d){const ks=tipsOf(d);if(!ks.length)return"";
+  const ch=k=>{const r=d.score&&won[k]?(won[k](d)?"y":"n"):"p";return `<span class="rc ${r}">${r=="y"?"\u2713 ":r=="n"?"\u2717 ":""}${L[k]} <small>${d.p[k]}%</small></span>`};
+  return `<div class="lab">Our tips${d.score?"":" \u00b7 result due"}</div><div class="rcs">${ks.map(ch).join("")}</div>`}
 function card0(d){const r=best(d),fin=d.score?`<div class="fin"><span class="hd">Full time</span><b>${d.score[0]} - ${d.score[1]}</b></div>`:"";
-  return `<div class="card"><div class="hd"><span>${d.comp}</span>${hdr(d)}</div>${tm(d)}${fin}${statline(d)}<div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.score?recap(d):""}${more(d)}<p class="why">${why(d,r)}</p>${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}<button class="lnk" data-md="${d.i}">Match details &rsaquo;</button></div>`}
+  return `<div class="card"><div class="hd"><span>${d.comp}</span>${hdr(d)}</div>${tm(d)}${fin}${statline(d)}${(d.score||d.day<T0())?tipsRow(d):""}<div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.score?recap(d):""}${more(d)}<p class="why">${why(d,r)}</p>${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}<button class="lnk" data-md="${d.i}">Match details &rsaquo;</button></div>`}
 const pickRow=(d,k,alt,lk)=>wrap(pickRow0(d,k,alt),lk);
 function pickRow0(d,k,alt){const p=d.p[k],q=key(d,k),r=res3(d,k),lk=locked(d);return `<div class="card ${alt?"alt":""}"><div class="pick"><div><div class="hd"><span>${d.comp}, ${d.score?"FT "+d.score[0]+"-"+d.score[1]:kot(d)}</span></div>${tm(d)}<small>${L[k]}, ${d.n} games${r=="hit"?" \u2713 won":r=="miss"?" \u2717 lost":""}</small><br>${lk?`<small>${d.score?"Finished "+d.score[0]+"-"+d.score[1]:"Kicked off"}</small>`:`<button class="add" data-add="${q}" aria-pressed="${slip.has(q)}">${slip.has(q)?"Added":"Add to slip"}</button>`}</div><div class="big ${conf(p)}">${p}%<small>${mo(d,k)?fx(mo(d,k)):"~"+fx(est(p,k))}</small></div></div><p class="why">${why(d,k)}</p><button class="lnk" data-md="${d.i}">Match details &rsaquo;</button>${d.n<10?`<div class="warn">Limited data: ${d.n} recent games</div>`:""}</div>`}
 let curDay=0;
 function showDay(){const days=[...new Set(D.map(d=>d.day))].sort((a,b)=>a-b),t0=T0();
   if(!curDay){curDay=days.filter(x=>x>=t0)[0]||days[days.length-1]||t0}
   renderBars();
-  const m=mine(),g={};m.forEach(d=>(g[d.comp]=g[d.comp]||[]).push(d));
+  const allM=mine(),past=curDay<t0,m=past&&!pastAll?allM.filter(d=>tipsOf(d).length):allM,g={};m.forEach(d=>(g[d.comp]=g[d.comp]||[]).push(d));
   LK=lockSet(m);
   const ks=Object.keys(g).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
-  $("fx").innerHTML=ks.length?ks.map((k,n)=>`<details class="lg" ${n==0?"open":""}><summary><span>${k}</span><small>${g[k].length} ${g[k].length==1?"match":"matches"}</small></summary>${g[k].map(d=>card(d)).join("")}</details>`).join(""):'<div class="empty">No fixtures on this date. Try another day.</div>';
-  const tp=m.filter(d=>d.n>=10),fin2=tp.filter(d=>d.score),won2=fin2.filter(d=>won[best(d)](d)).length;
-  let sm=`<div class="st3"><div><small>Tips</small><b>${tp.length}</b></div><div><small>Upcoming</small><b>${m.filter(d=>!d.score).length}</b></div><div><small>Won</small><b>${fin2.length?won2+"/"+fin2.length:"-"}</b></div><button data-info aria-label="Tips explained">i</button></div>`+(LK.size?`<div class="card"><b>Free plan</b><p class="note" style="margin:4px 0 8px">Showing ${FREE.shown} of ${m.filter(d=>!d.score).length} upcoming matches. Past days are fully open.</p><button class="add" data-upg>See upgrade options</button></div>`:"");
-  const f=m.filter(d=>d.score);
+  $("fx").innerHTML=ks.length?ks.map((k,n)=>`<details class="lg" ${n==0?"open":""}><summary><span>${k}</span><small>${g[k].length} ${g[k].length==1?"match":"matches"}</small></summary>${g[k].map(d=>card(d)).join("")}</details>`).join(""):(allM.length&&past?'<div class="empty">No recommended tips on this day. Tap All games to see every fixture.</div>':'<div class="empty">No fixtures on this date. Try another day.</div>');
+  let sm;
+  if(past&&allM.length){
+    const T=m.flatMap(d=>tipsOf(d).map(k=>[d,k])),done=T.filter(([d])=>d.score),ok=done.filter(([d,k])=>won[k]&&won[k](d)).length,due=new Set(T.filter(([d])=>!d.score).map(([d])=>d.i)).size;
+    sm=`<div class="st3"><div><small>Tips</small><b>${T.length}</b></div><div><small>Result due</small><b>${due}</b></div><div><small>Landed</small><b>${done.length?ok+"/"+done.length:"-"}</b></div><button data-info aria-label="Tips explained">i</button></div><div class="chips"><button class="chip" data-pv="rec" aria-pressed="${!pastAll}">Recommended tips</button><button class="chip" data-pv="all" aria-pressed="${pastAll}">All games (${allM.length})</button></div><p class="note" style="margin:0 0 8px">Recommended tips are picks at 70% or more, plus that day's five Bankers. Games show Result due until the results file catches up.</p>`}
+  else{
+    const tp=allM.filter(d=>d.n>=10),fin2=tp.filter(d=>d.score),won2=fin2.filter(d=>won[best(d)](d)).length;
+    sm=`<div class="st3"><div><small>Tips</small><b>${tp.length}</b></div><div><small>Upcoming</small><b>${allM.filter(d=>!d.score).length}</b></div><div><small>Won</small><b>${fin2.length?won2+"/"+fin2.length:"-"}</b></div><button data-info aria-label="Tips explained">i</button></div>`+(LK.size?`<div class="card"><b>Free plan</b><p class="note" style="margin:4px 0 8px">Showing ${FREE.shown} of ${allM.filter(d=>!d.score).length} upcoming matches. Past days are fully open.</p><button class="add" data-upg>See upgrade options</button></div>`:"")}
+  const f=allM.filter(d=>d.score);
   if(f.length){const gl=f.reduce((a,d)=>a+d.score[0]+d.score[1],0),c=k=>f.filter(d=>won[k](d)).length;
-    sm+=`<div class="card"><div class="lab" style="margin-top:0">Results (${f.length} of ${m.length} played)</div><p class="note" style="margin:4px 0">Goals ${gl} (${(gl/f.length).toFixed(1)} a game) \u00b7 BTTS ${c("btts")}/${f.length} \u00b7 Over 2.5 ${c("o25")}/${f.length} \u00b7 Home ${c("hw")} \u00b7 Draw ${c("dr")} \u00b7 Away ${c("aw")}</p></div>`}
+    sm+=`<div class="card"><div class="lab" style="margin-top:0">Results (${f.length} of ${allM.length} played)</div><p class="note" style="margin:4px 0">Goals ${gl} (${(gl/f.length).toFixed(1)} a game) · BTTS ${c("btts")}/${f.length} · Over 2.5 ${c("o25")}/${f.length} · Home ${c("hw")} · Draw ${c("dr")} · Away ${c("aw")}</p></div>`}
   $("sum").innerHTML=sm;
-  bankers();pocket();list();slipUI();renderFavs();renderLive();renderScorecard()}
+  bankers();list();slipUI();renderFavs();renderLive();renderScorecard()}
 const hue=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 const ini=t=>t.replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
 function mrow(d){const k=best(d),p=d.p[k],r=res3(d,k),lk=locked(d),sc=d.score,[H,A]=fv(d),q=key(d,k);
@@ -412,22 +414,14 @@ function bankers(){
   let foot="";
   if(pk.length){foot=all?`<div class="combo ${hit==pk.length?"cw":"cl"}"><span>Final: ${hit} of ${pk.length} landed</span><b>${hit==pk.length?"WON":"LOST"}</b></div>`:
     `<div class="combo"><span>${fin.length?hit+" of "+fin.length+" finished landed. ":""}Chance all ${pk.length} land together, going by these trends</span><b>${(prod*100).toFixed(0)}%</b></div><p class="note">Each is strong alone, but five multiplied together usually fall short.</p>`}
-  $("bk2").innerHTML=!pk.length?'<div class="empty">No picks meet the rules on this date.</div>':pk.map(([d,k],n)=>pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);
-  const now=new Date(),t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),days=[...new Set(D.map(d=>d.day))].filter(x=>x<t0).sort((a,b)=>a-b).slice(-14);
-  let n=0,h=0,f=0,fw=0;days.forEach(day=>{const q=bankPicks(D.filter(d=>d.day==day)),z=q.filter(([d])=>d.score);z.forEach(([d,k])=>{n++;if(won[k](d))h++});if(q.length==5&&z.length==5){f++;if(z.every(([d,k])=>won[k](d)))fw++}});
-  $("rec").innerHTML=n?`<div class="card"><div class="lab" style="margin-top:0">Track record, last ${days.length} days</div><p class="note" style="margin:4px 0">${h} of ${n} bankers landed (${Math.round(h/n*100)}%). Five-folds won: ${fw} of ${f}. Past days are rebuilt from each team's form before kick-off, so they can differ slightly from what you saw at the time.</p></div>`:""}
+  $("bk2").innerHTML=!pk.length?'<div class="empty">No picks meet the rules on this date.</div>':pk.map(([d,k],n)=>pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);}
+const BP=["hw","dr","aw","btts","nbtts","o25","u25"];
+const bestKey=d=>BP.reduce((a,k)=>d.p[k]>d.p[a]?k:a,BP[0]);
 function list(){
   $("mnv").textContent=st.mn+"%";
-  const r=mine().filter(d=>st.lg.has(d.comp)&&d.p[st.mk]>=st.mn&&(!st.hide||d.n>=10)).sort((a,b)=>b.p[st.mk]-a.p[st.mk]);
-  $("cnt").textContent=r.length+(r.length==1?" match":" matches")+" shown";
-  $("list").innerHTML=r.length?r.map((d,n)=>pickRow(d,st.mk,false,pwl(d,n,FREE.list))).join(""):'<div class="empty">No matches meet these filters. Lower the percentage or switch a competition back on.</div>';
-}
-function pocket(){
-  const c=[],seen=new Set(),pk=[];
-  mine().filter(d=>d.n>=10).forEach(d=>["hb","db","ab"].forEach(k=>c.push([d,k])));
-  c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
-  for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i))continue;seen.add(d.i);pk.push([d,k])}
-  $("pk").innerHTML=pk.length?pk.map(([d,k],n)=>pickRow(d,k,true,pwl(d,n,FREE.bank))).join(""):'<div class="empty">No long shots with enough data on this date.</div>';
+  const bm=st.mk=="best",r=mine().filter(d=>st.lg.has(d.comp)&&(!st.hide||d.n>=10)).map(d=>[d,bm?bestKey(d):st.mk]).filter(([d,k])=>d.p[k]>=st.mn&&(bm||!st.bo||bestKey(d)==k)).sort((a,b)=>b[0].p[b[1]]-a[0].p[a[1]]);
+  $("cnt").textContent=r.length+(r.length==1?" match":" matches")+" shown"+(bm?", each with its best tip":st.bo?", where this is the best tip":"");
+  $("list").innerHTML=r.length?r.map(([d,k],n)=>pickRow(d,k,false,pwl(d,n,FREE.list))).join(""):'<div class="empty">No matches meet these filters. Lower the percentage or switch a competition back on.</div>';
 }
 function slipUI(){
   const it=[...slip.values()];$("slip").hidden=!it.length;
@@ -445,15 +439,17 @@ document.addEventListener("click",e=>{
 });
 $("sb").onclick=()=>{const h=!$("sp").hidden;$("sp").hidden=h;$("sb").setAttribute("aria-expanded",!h)};
 
-$("mk").innerHTML=MG.map(([t,ks])=>`<optgroup label="${t}">${ks.map(k=>`<option value="${k}">${L[k]}</option>`).join("")}</optgroup>`).join("");
+$("mk").innerHTML='<option value="best">Best tip (result, BTTS, 2.5 goals)</option>'+MG.map(([t,ks])=>`<optgroup label="${t}">${ks.map(k=>`<option value="${k}">${L[k]}</option>`).join("")}</optgroup>`).join("");
 $("lg").innerHTML=comps.map(l=>`<button class="chip" aria-pressed="true" data-l="${l}">${l}</button>`).join("");
-$("mk").onchange=e=>{st.mk=e.target.value;list();slipUI()};
+$("mk").value=st.mk;
+$("mk").onchange=e=>{st.mk=e.target.value;$("bow").style.opacity=st.mk=="best"?.45:1;list();slipUI()};
+$("bo").onclick=e=>{st.bo=!st.bo;e.currentTarget.setAttribute("aria-checked",st.bo);list();slipUI()};$("bow").style.opacity=st.mk=="best"?.45:1;
 $("mn").oninput=e=>{st.mn=+e.target.value;list();slipUI()};
 $("sw").onclick=e=>{st.hide=!st.hide;e.currentTarget.setAttribute("aria-checked",st.hide);list();slipUI()};
 $("lg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const l=b.dataset.l;st.lg.has(l)?st.lg.delete(l):st.lg.add(l);b.setAttribute("aria-pressed",st.lg.has(l));list();slipUI()};
-function setData(x){D=x;comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);slip.clear();
+function setData(x){D=x;bkDay={};comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);slip.clear();
   $("lg").innerHTML=comps.map(l=>`<button class="chip" aria-pressed="true" data-l="${l}">${l}</button>`).join("");
-  showDay();bankers();pocket();list();slipUI()}
+  showDay();bankers();list();slipUI()}
 const NM={E0:"Premier League",E1:"Championship",E2:"League One",E3:"League Two",EC:"National League",SC0:"Scottish Premiership",SC1:"Scottish Championship",SC2:"Scottish League One",SC3:"Scottish League Two",D1:"Bundesliga",D2:"2. Bundesliga",SP1:"La Liga",SP2:"La Liga 2",I1:"Serie A",I2:"Serie B",F1:"Ligue 1",F2:"Ligue 2",N1:"Eredivisie",B1:"Belgian Pro League",P1:"Primeira Liga",T1:"Super Lig",G1:"Greek Super League"};
 const ORD=Object.values(NM);
 const esc=s=>String(s).replace(/[&<>"']/g,"");
@@ -484,6 +480,11 @@ function why0(d,k){const pr=d.p[k],hf=d.hf,af=d.af,tp=d.tp||{},hp=(tp[d.h]||{}).
   else if(k=="dr"||k=="db")t=`${d.h} have drawn ${hf.filter(x=>x.w=="D").length} of their last ${L(hf)} and ${d.a} ${af.filter(x=>x.w=="D").length} of ${L(af)}.${pos}`;
   else if(k=="btts")t=`Both teams scored in ${bt(hf)} of ${d.h}'s last ${L(hf)} and ${bt(af)} of ${d.a}'s last ${L(af)}.`;
   else if(k=="o25"||k=="o15")t=`${k=="o25"?"Over 2.5":"Over 1.5"} goals landed in ${(k=="o25"?o2:f=>f.filter(x=>x.f+x.a>1).length)(hf)} of ${d.h}'s last ${L(hf)} and ${(k=="o25"?o2:f=>f.filter(x=>x.f+x.a>1).length)(af)} of ${d.a}'s last ${L(af)}. They average ${((G(hf)+G(af))/2).toFixed(1)} goals a game between them.`;
+  else if(k=="dc1"||k=="dc2"){const hh=k=="dc1",A=hh?hf:af,B=hh?af:hf,a=hh?d.h:d.a,b=hh?d.a:d.h;t=`${a} have avoided defeat in ${A.filter(x=>x.w!="L").length} of their last ${L(A)}, and ${b} have lost ${B.filter(x=>x.w=="L").length} of ${L(B)}.${pos}`}
+  else if(k=="h1"||k=="h2"){const hh=k=="h1",A=hh?hf:af,B=hh?af:hf,a=hh?d.h:d.a,b=hh?d.a:d.h;t=`${a} have won by 2+ goals in ${A.filter(x=>x.f-x.a>=2).length} of their last ${L(A)}, and ${b} have lost by 2+ in ${B.filter(x=>x.a-x.f>=2).length} of ${L(B)}.${pos}`}
+  else if(k=="nbtts")t=`At least one side failed to score in ${L(hf)-bt(hf)} of ${d.h}'s last ${L(hf)} and ${L(af)-bt(af)} of ${d.a}'s last ${L(af)}.`;
+  else if(k=="u15"||k=="u25"||k=="u35"){const n={u15:1,u25:2,u35:3}[k],u=f=>f.filter(x=>x.f+x.a<=n).length;t=`Games finished with ${n} goal${n>1?"s":""} or fewer in ${u(hf)} of ${d.h}'s last ${L(hf)} and ${u(af)} of ${d.a}'s last ${L(af)}. They average ${((G(hf)+G(af))/2).toFixed(1)} goals a game between them.`}
+  else if(k=="o35"){const u=f=>f.filter(x=>x.f+x.a>3).length;t=`Four or more goals landed in ${u(hf)} of ${d.h}'s last ${L(hf)} and ${u(af)} of ${d.a}'s last ${L(af)}.`}
   else t=`Based on how often this happened across both teams' recent games.`;
   return t+(d.n<10?" Limited data, so treat with caution.":"")}
 function build(){
@@ -521,7 +522,7 @@ function scStats(recs){const all=recs.flatMap(r=>r.picks),set=all.filter(p=>p.st
   const days=recs.map(r=>{const s=r.picks.filter(p=>p.st),h=s.filter(p=>p.st=="hit").length,done=s.length==r.picks.length;return {r,s:s.length,h,done,five:r.picks.length==5?(s.length>h?"lost":done?"won":"pending"):""}});
   const fd=days.filter(d=>d.five=="won"||d.five=="lost");
   return {all,set,hit,by,avg,rate:set.length?hit.length/set.length*100:0,days,fd,fw:fd.filter(d=>d.five=="won").length}}
-let scCf=0;
+let scCf=0,scAll=false;
 function scAct(id){if(id=="scRb"){const n=scRebuild();toast(n?"Added "+n+" rebuilt days.":"Nothing new to add.");renderScorecard();return}
   if(id=="scClr"){if(!scCf){scCf=1;renderScorecard();setTimeout(()=>{scCf=0;renderScorecard()},4000);return}SC=[];svSC();scCf=0;renderScorecard();toast("History cleared.")}}
 function renderScorecard(){const el=$("sc");if(!el)return;
@@ -532,26 +533,29 @@ function renderScorecard(){const el=$("sc");if(!el)return;
   const chip=p=>p.st=="hit"?`<span class="rc y">\u2713 Landed${p.sc?" "+p.sc[0]+"-"+p.sc[1]:""}</span>`:p.st=="miss"?`<span class="rc n">\u2717 Missed${p.sc?" "+p.sc[0]+"-"+p.sc[1]:""}</span>`:'<span class="rc p">Pending</span>';
   const prow=(p,i)=>wrap(`<div class="scp"><div><b>${p.h} v ${p.a}</b><small>${p.c} \u00b7 ${L[p.k]} \u00b7 ${p.p}% \u00b7 ${p.e?"~":""}${fx(p.o)}</small></div>${chip(p)}</div>`,isFree()&&!p.st&&today.day>=t0&&i>=FREE.bank);
   let tp='<div class="empty">No picks saved for today yet. They are saved the first time the page opens with data for today.</div>';
-  if(today&&today.picks.length){const ts=scStats([today]).days[0],fl={won:"All five landed",lost:"Not all five landed",pending:"Five-fold pending",'':""}[ts.five];
-    tp=today.picks.map(prow).join("")+(fl?`<p class="note" style="margin:8px 0 0">${fl} \u00b7 ${ts.h} of ${today.picks.length} landed so far</p>`:"")}
+  if(today&&today.picks.length){const ts=scStats([today]).days[0];
+    tp=today.picks.map(prow).join("")+`<p class="note" style="margin:8px 0 0">${ts.h} of ${today.picks.length} landed so far</p>`}
   const gap=st.avg-st.rate,n=st.set.length;
   const rel=n?`Average predicted <b>${st.avg.toFixed(0)}%</b> against an actual hit rate of <b>${st.rate.toFixed(0)}%</b> across ${n} settled picks. ${Math.abs(gap)<3?"The percentages were close to what happened.":"The percentages ran "+Math.abs(gap).toFixed(0)+" points "+(gap>0?"higher":"lower")+" than the real hit rate."}`:"No settled picks yet, so there is nothing to compare.";
-  const drow=d=>`<div class="scd"><div><b>${dl(d.r.day)}</b>${d.r.rb?"<small>rebuilt</small>":""}<span class="sch">${d.h} of ${d.r.picks.length} landed${d.done?"":" ("+(d.r.picks.length-d.s)+" pending)"}</span></div><div class="scm">${d.r.picks.map(p=>`<i class="sk ${p.st||""}">${p.st=="hit"?"\u2713":p.st=="miss"?"\u2717":"\u2022"}</i>`).join("")}${d.five?`<span class="fv5 ${d.five}">${{won:"All five",lost:"Not all five",pending:"Pending"}[d.five]}</span>`:""}</div></div>`;
-  const days=st.days.filter(d=>d.r.day<t0||demo).slice().reverse();
-  el.innerHTML=`<div class="sch2"><h2 style="font-size:1.25rem;margin:16px 0 4px">Scorecard</h2>${tag}</div>
+  const drow=d=>`<div class="scd"><div><b>${dl(d.r.day)}</b>${d.r.rb?"<small>rebuilt</small>":""}<span class="sch">${d.h} of ${d.r.picks.length} landed${d.done?"":" ("+(d.r.picks.length-d.s)+" pending)"}</span></div><div class="scm">${d.r.picks.map(p=>`<i class="sk ${p.st||""}">${p.st=="hit"?"\u2713":p.st=="miss"?"\u2717":"\u2022"}</i>`).join("")}</div></div>`;
+  const allDays=st.days.filter(d=>d.r.day<t0||demo).slice().reverse(),days=scAll?allDays:allDays.slice(0,10);
+  const sel=(demo?recs.concat(today?[today]:[]):recs).find(r=>r.day==curDay),sd=sel?scStats([sel]).days[0]:null,sdl=dl(curDay);
+  let sv="-",sn="No saved Bankers for this day";
+  if(sd&&sel.picks.length){const tot=sel.picks.length;if(!sd.s){sv="Pending";sn="results not in yet"}else{sv=sd.h+" of "+tot+" \u00b7 "+Math.round(sd.h/tot*100)+"%";sn=sd.done?"landed":"landed so far, "+(tot-sd.s)+" pending"}}
+  const sEl=$("scs");if(sEl)sEl.innerHTML=`<div class="sch2"><span class="lab" style="margin:0">Scorecard \u00b7 ${sdl}</span>${tag}</div><div class="st3 st1"><div><small>Five-Fold Bankers</small><b>${sv}</b><small style="text-transform:none;margin-top:2px">${sn}</small></div></div>`;
+  el.innerHTML=`<div class="sch2"><h2 style="font-size:1.25rem;margin:16px 0 4px">Full scorecard</h2>${tag}</div>
   <p class="note">${demo?"These records are made up so you can try the layout. Real records start saving once your data is loaded.":"A saved record of the Five-Fold Bankers, kept on this device. Picks are marked from the real full time results, and show Pending until the result is in the data."}</p>
-  <div class="st3"><div><small>Hit rate</small><b>${n?st.rate.toFixed(0)+"%":"-"}</b></div><div><small>Landed</small><b>${st.hit.length}/${n}</b></div><div><small>Five-folds won</small><b>${st.fw}/${st.fd.length}</b></div></div>
+  
   <div class="card"><div class="lab sch2" style="margin-top:0">Today's picks ${tag}</div>${tp}</div>
   <div class="card"><div class="lab" style="margin-top:0">How reliable are the percentages?</div><p class="note" style="margin:6px 0">${rel}</p>${n&&n<20?`<div class="warn">Limited data: only ${n} settled picks so far. Treat with caution.</div>`:""}</div>
-  <div class="card"><div class="lab sch2" style="margin-top:0">By market ${tag}</div><table class="tb m"><tr><th>Market</th><th>Landed</th><th>Actual</th><th>Predicted</th></tr>${st.by.map(b=>`<tr><td>${b.lab}</td><td>${b.n?b.h+"/"+b.n:"-"}</td><td>${b.n?Math.round(b.h/b.n*100)+"%":"-"}</td><td>${b.n?Math.round(b.avg)+"%":"-"}</td></tr>`).join("")}</table>${st.by.find(b=>b.id=="c95").tot?"":'<p class="note" style="margin:6px 0 0">No corners picks yet: corners are not in the Bankers pool at the moment.</p>'}</div>
-  <div class="card"><div class="lab sch2" style="margin-top:0">Record by day ${tag}</div>${days.length?days.map(drow).join(""):'<div class="empty">No past days saved yet.</div>'}
+  <div class="card"><div class="lab sch2" style="margin-top:0">Record by day ${tag}</div>${days.length?days.map(drow).join(""):'<div class="empty">No past days saved yet.</div>'}${allDays.length>10?`<div class="chips" style="margin-top:10px"><button class="chip" id="scMore">${scAll?"Show less (latest 10 days)":"See more ("+(allDays.length-10)+" older days)"}</button></div>`:""}
   <div class="chips" style="margin-top:12px">${demo?'<span class="note" style="margin:0">Demo records are built in. Clear history works once real records are saved.</span>':`<button class="chip" id="scRb">Add last 14 days (rebuilt)</button><button class="chip" id="scClr">${scCf?"Tap again to clear":"Clear history"}</button>`}</div></div>
   <p class="note">Statistics only, not advice or predictions. Past results do not guarantee future ones. 18+ only. Please gamble responsibly: <a href="https://www.begambleaware.org" target="_blank" rel="noopener" style="color:var(--green)">BeGambleAware.org</a>.</p>`}
 function dform(d,seed){let x=(d.i+1)*977+seed*131;const rnd=()=>(x=(x*16807)%2147483647)/2147483647,t=T0(),o=[];
   for(let i=0;i<10;i++){const r=rnd()*100,w=r<d.p.hw?"W":r<d.p.hw+d.p.dr?"D":"L";o.push({d:t-(10-i)*7*864e5,o:"Demo FC",h:i%2==0,f:w=="W"?2:w=="D"?1:0,a:w=="W"?0:1,w})}return o}
 function dp(p){const c=cl;return Object.assign({h1:c(p.hw*.5),h2:c(p.aw*.5),dc1:c(p.hw+p.dr),dc2:c(p.aw+p.dr),nbtts:100-p.btts,o35:c(p.o25*.55),u15:100-p.o15,u25:100-p.o25,u35:c(100-p.o25*.5),u45:c(100-p.o25*.25),hs:c(60+p.hw*.4),as:c(45+p.aw*.5),hs2:c(p.hw*.7),as2:c(p.aw*.55)},p)}
 function refresh(){
-  if(!store.res.size){D=demo.map(d=>({...d,day:Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())+864e5,score:null,hf:dform(d,1),af:dform(d,2),hv:dform(d,3),av:dform(d,4),tp:{},p:dp(d.p)}));$("db").textContent="DEMO DATA";$("dst").textContent="Showing demo data with made-up teams.";$("dn").textContent="Demo data with made-up teams. Nothing is a prediction.";comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);showDay();bankers();pocket();list();slipUI();return}
+  if(!store.res.size){D=demo.map(d=>({...d,day:Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())+864e5,score:null,hf:dform(d,1),af:dform(d,2),hv:dform(d,3),av:dform(d,4),tp:{},p:dp(d.p)}));$("db").textContent="DEMO DATA";$("dst").textContent="Showing demo data with made-up teams.";$("dn").textContent="Demo data with made-up teams. Nothing is a prediction.";comps=[...new Set(D.map(d=>d.comp))];st.lg=new Set(comps);showDay();bankers();list();slipUI();return}
   const r=build();setData(r);scSave();renderScorecard();$("db").textContent="CSV DATA";
   $("dst").textContent=store.res.size+" results loaded.";
   $("dn").textContent="Each percentage averages the home side's last 10 home games and the away side's last 10 away games, using only games played before that match. Form dots show recent results, newest on the right, and can be switched between overall and home or away form. Past days are rebuilt from the form each team had before kick-off. Data from football-data.co.uk. Nothing is a prediction."}
@@ -563,7 +567,8 @@ document.addEventListener("click",e=>{
   else if("dtoday" in t.dataset){curDay=0;showDay()}
   else if(t.dataset.fm){const [a,b]=t.dataset.fm.split(":");fm[a]=a=="n"?+b:b;showDay();if(!$("md").hidden)detail(curDetail)}});
 document.addEventListener("change",e=>{if(!e.target.matches("[data-dpick]"))return;const t=Date.parse(e.target.value);if(t){curDay=t;showDay()}});
-document.addEventListener("click",e=>{const i=e.target&&e.target.id;if(i=="scRb"||i=="scClr")scAct(i)});
+document.addEventListener("click",e=>{const i=e.target&&e.target.id;if(i=="scRb"||i=="scClr")scAct(i);else if(i=="scMore"){scAll=!scAll;renderScorecard()}});
+document.addEventListener("click",e=>{const v=e.target.closest&&e.target.closest("[data-pv]");if(v){pastAll=v.dataset.pv=="all";showDay()}});
 document.addEventListener("click",e=>{if(e.target.closest("[data-info]"))$("inf").hidden=false;else if(e.target.closest("[data-close]")||e.target.id=="inf")$("inf").hidden=true});
 $("home").onclick=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#gear,#db"))return;$("md").hidden=true;curDay=0;location.hash="#matches";route();showDay()};
 $("home").onkeydown=e=>{if(e.key=="Enter")$("home").onclick()};
@@ -625,7 +630,7 @@ function renderSettings(){
 document.addEventListener("click",e=>{const t=e.target.closest("[data-pf]");if(!t)return;const [a,b]=t.dataset.pf.split(":");PF[a]=b;savePF();applyTheme();renderSettings();if(a!="theme"){showDay();slipUI()}});
 $("gear").onclick=e=>{if(e)e.stopPropagation();$("md").hidden=true;location.hash="#settings";route()};
 function route(){
-  const P=["matches","live","bankers","filters","lab","favs","settings"],h=location.hash.slice(1),p=P.includes(h)?h:"matches";
+  const P=["matches","live","bankers","filters","favs","settings"],h=location.hash.slice(1),p=P.includes(h)?h:"matches";
   P.forEach(s=>$(s).hidden=s!=p);
   document.querySelectorAll(".bn a").forEach(a=>a.dataset.p==p?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(p=="live")renderLive();window.scrollTo(0,0)}
