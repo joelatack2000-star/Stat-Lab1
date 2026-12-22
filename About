@@ -1,0 +1,15 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>About - STAT LAB</title><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>:root{--bg:#0a1222;--panel:#141c2c;--line:#27344b;--ink:#e9eef8;--mute:#8a99b3;--green:#2dff8a;--amber:#ffb830;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#e9ebee;--panel:#f6f7f8;--line:#c9ced6;--ink:#1c2330;--mute:#586274;--green:#0a7a3f;--amber:#8a5a00;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+main{max-width:720px;margin:0 auto}a{color:var(--green)}h1{margin:.4em 0 .2em}h2{margin:1.4em 0 .3em;font-size:1.1rem}
+.back{display:inline-block;margin-bottom:8px;font-weight:700;text-decoration:none}.draft{background:var(--panel);border:1px solid var(--amber);border-radius:12px;padding:10px 14px;color:var(--amber);font-size:.9rem;margin:10px 0}
+.ph{background:rgba(255,184,48,.18);border-radius:4px;padding:0 4px}small,.mute{color:var(--mute)}nav.f{margin:28px 0 10px;display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}</style></head><body><main><a class="back" href="./">&lsaquo; Back to STAT LAB</a><h1>About STAT LAB</h1>
+<p>STAT LAB is a football statistics site. For each match it shows how often things like both teams scoring, over 2.5 goals and different results have happened in the two teams' recent games, with their form, league position and recent scores alongside.</p>
+<h2>What the numbers are</h2>
+<p>Each percentage averages the home side's last 10 home games and the away side's last 10 away games, using only games played before the match. They are statistics about the past. They are <b>not predictions or advice</b>, and nothing here guarantees what will happen next.</p>
+<h2>Where the data comes from</h2>
+<p>Results and statistics come from <a href="https://www.football-data.co.uk" target="_blank" rel="noopener">football-data.co.uk</a>. The data can arrive days late, so recent matches may show "Result due" until the results are published.</p>
+<h2>Who we are</h2>
+<p><span class="ph">YOUR NAME OR BUSINESS NAME</span> runs STAT LAB. Contact: <span class="ph">YOUR EMAIL ADDRESS</span>.</p>
+<h2>What STAT LAB is not</h2>
+<p>STAT LAB is not a betting service. It does not take bets, show betting prices, or recommend bets.</p><nav class="f"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="./">STAT LAB</a></nav><p class="mute"><small>Statistics only. Not predictions, advice or a betting service.</small></p></main></body></html>
