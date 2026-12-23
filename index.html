@@ -217,6 +217,8 @@ a.add{display:inline-block;text-decoration:none}
 .sbrow{display:grid;grid-template-columns:30px 1fr 30px;gap:8px;align-items:center;margin:7px 0}.sbrow b{font-size:.95rem;color:var(--mute);text-align:center}.sbrow b.lead{color:var(--ink)}
 .sm2 span{display:block;text-align:center;font-size:.72rem;color:var(--mute);margin-bottom:3px}
 .sbar{display:flex;gap:3px;height:7px}.sbar i{display:block;height:100%;background:#2b3a55;border-radius:4px}.sbar i.lead{background:var(--green)}
+.hl2{border-top:1px solid var(--line);padding:10px 0}.hl2>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none}.hl2>summary::-webkit-details-marker{display:none}.hl2>summary::after{content:"\25be";color:var(--green);margin-left:6px}.hl2[open]>summary::after{content:"\25b4"}
+.hl2>summary .hn1 b{font-size:1rem}.hl2 .hm{margin-left:10px;padding-left:10px;border-left:2px solid var(--line);border-top:none}.hl2 .hm:first-of-type{margin-top:8px}
 .hbig{font-size:1.1rem;margin:4px 0 6px}.hbig b{font-size:2rem;color:var(--green)}
 .ht{margin:8px 0}.hth,.htr{display:grid;grid-template-columns:1.6fr 1fr;gap:6px;align-items:center;padding:7px 0}.hth{font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:700;border-bottom:1px solid var(--line)}.hth span:not(:first-child),.htr span:not(:first-child){text-align:center}
 .htr{border-bottom:1px solid var(--line);font-size:.82rem}.htr b{display:block;font-size:1.05rem}.htr small{color:var(--mute);font-size:.7rem}
@@ -226,6 +228,7 @@ a.add{display:inline-block;text-decoration:none}
 .hr{display:grid;grid-template-columns:18px 1fr 44px 118px;align-items:center;padding:6px 0;font-size:.85rem;border-top:1px dashed var(--line)}.hr:first-of-type{margin-top:8px}.hr .hp{font-weight:800;text-align:right}.hr .hv{text-align:right;font-weight:800;font-size:.8rem}.hr.y .hv{color:var(--green)}.hr.n .hv{color:var(--red)}
 .gp{margin:8px 0;line-height:1.45;font-size:.92rem}.gp .dotc{margin-right:8px}
 details.how{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0 12px;padding:0 12px}details.how summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:.86rem;color:var(--green);list-style:none}details.how summary::-webkit-details-marker{display:none}details.how p{margin:0 0 8px;font-size:.86rem;line-height:1.45;color:var(--ink)}details.how .more{display:block;padding-bottom:10px;font-size:.84rem;color:var(--green)}
+.nbt{margin:10px 0 -4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .wbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wb{background:rgba(255,184,48,.16);border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:4px 9px;font-size:.78rem;font-weight:800}.wx.bad{color:var(--ink)}.wn{margin:6px 0 0;font-size:.76rem;color:var(--mute)}
 .wx{font-size:.8rem;color:var(--mute);margin:8px 0 0}.wx:empty{display:none}.wx.bad{color:var(--amber)}.wx b{font-weight:700}.warn.dv{margin-top:8px}
 .scd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
@@ -551,18 +554,18 @@ function bankPicks(ms){const pool=["o15","btts","o25","hw","aw"],c=[],used={},se
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
   for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i)||(used[k]||0)>=2||d.p[k]<65)continue;seen.add(d.i);used[k]=(used[k]||0)+1;pk.push([d,k])}
   return pk}
-function bankFill(ms){const pk=bankPicks(ms),strict=pk.length;if(strict>=5)return{pk,strict};
+function bankFill(ms){const pk=bankPicks(ms),strict=pk.length,sk=new Set(pk.map(([d,k])=>d.i+k));if(strict>=5)return{pk,strict,sk};
   const seen=new Set(pk.map(([d])=>d.i)),c=[];ms.filter(d=>d.n>=10&&!locked0(d)||d.n>=10).forEach(d=>["o15","btts","o25","hw","aw"].forEach(k=>{if(!seen.has(d.i)&&d.p[k]>=50)c.push([d,k])}));
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
   for(const [d,k] of c){if(pk.length>=5)break;if(seen.has(d.i))continue;seen.add(d.i);pk.push([d,k])}
-  return{pk,strict}}
+  pk.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);return{pk,strict,sk}}
 const locked0=()=>false;
 function bankers(){
   const bf=bankFill(mine()),pk=bf.pk,fin=pk.filter(([d])=>d.score),hit=fin.filter(([d,k])=>won[k](d)).length;
   let foot="";
   if(pk.length&&fin.length)foot=`<p class="note" style="margin:8px 0 0">${hit} of ${fin.length} finished matches: the trend happened.</p>`;
-  const fillNote=pk.length&&bf.strict<pk.length?`<p class="note" style="margin:0 0 8px">${bf.strict?"Only "+bf.strict+" trend"+(bf.strict>1?"s":"")+" passed our strict rules (65% or more) on this date. ":"No trends passed our strict rules (65% or more) on this date. "}Trend${bf.strict+1<pk.length?"s "+(bf.strict+1)+" to "+pk.length:" "+pk.length} ${bf.strict+1<pk.length?"are":"is"} the next strongest we found, so treat ${bf.strict+1<pk.length?"them":"it"} with a little more caution.</p>`:"";
-  $("bk2").innerHTML=!pk.length?'<div class="empty">No trends meet the rules on this date.</div>':fillNote+pk.map(([d,k],n)=>pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);}
+  const fillNote=pk.length&&bf.strict<pk.length?`<p class="note" style="margin:0 0 8px">${bf.strict?"Only "+bf.strict+" trend"+(bf.strict>1?"s":"")+" passed":"No trends passed"} our strict rules on this date (65% or more, and no more than two of the same stat). The ones marked "Next best" fill the list, so treat them with a little more caution. All are ordered from the highest percentage to the lowest.</p>`:"";
+  $("bk2").innerHTML=!pk.length?'<div class="empty">No trends meet the rules on this date.</div>':fillNote+pk.map(([d,k],n)=>(bf.sk&&!bf.sk.has(d.i+k)?'<p class="nbt">Next best</p>':"")+pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);}
 function mixUI(){
   const it=[...mix.values()];$("mix").hidden=!it.length;
   document.querySelectorAll("[data-add]").forEach(b=>{const on=mix.has(b.dataset.add);b.setAttribute("aria-pressed",on);if(b.classList.contains("add"))b.textContent=on?"In combo":"Add to combo";if(b.classList.contains("addbig"))b.textContent=on?"\u2713 In your combo":"+ Add to combo"});
@@ -716,10 +719,13 @@ function renderHist(){const el=$("hs");if(!el)return;
   const tot=dv.g[1]+dv.a[1]+dv.r[1],hit=dv.g[0]+dv.a[0]+dv.r[0],pc=x=>x[1]?Math.round(x[0]/x[1]*100)+"%":"-";
   const names={g:"Green \u00b7 70% and over",a:"Amber \u00b7 55 to 69%",r:"Red \u00b7 under 55%"};
   const tbl=`<div class="ht"><div class="hth"><span></span><span>Happened</span></div>${["g","a","r"].map(c=>`<div class="htr"><span><i class="dotc ${c}"></i>${names[c]}</span><span><b>${pc(dv[c])}</b><small>${dv[c][1]?dv[c][0]+" of "+dv[c][1]:""}</small></span></div>`).join("")}</div>`;
-  const rows=day.map(d=>{const ks=HM.map(([k,l])=>[k,l,d.p[k],won[k](d)]).sort((a,b)=>b[2]-a[2]),h=ks.filter(x=>x[3]).length;
-    return `<details class="hm"><summary><span class="hn1"><b>${d.h} ${d.score[0]}-${d.score[1]} ${d.a}</b><small>${d.comp}</small></span><span class="hsc"><b>${h}</b> of 6 happened</span></summary>${ks.map(([k,l,p,y])=>`<div class="hr ${y?"y":"n"}"><i class="dotc ${conf(p)}"></i><span class="hl">${l}</span><span class="hp">${p}%</span><span class="hv">${y?"\u2713 Happened":"\u2717 Did not happen"}</span></div>`).join("")}</details>`}).join("");
+  const one=d=>{const ks=HM.map(([k,l])=>[k,l,d.p[k],won[k](d)]).sort((a,b)=>b[2]-a[2]),h=ks.filter(x=>x[3]).length;
+    return `<details class="hm"><summary><span class="hn1"><b>${d.h} ${d.score[0]}-${d.score[1]} ${d.a}</b></span><span class="hsc"><b>${h}</b> of 6 happened</span></summary>${ks.map(([k,l,p,y])=>`<div class="hr ${y?"y":"n"}"><i class="dotc ${conf(p)}"></i><span class="hl">${l}</span><span class="hp">${p}%</span><span class="hv">${y?"\u2713 Happened":"\u2717 Did not happen"}</span></div>`).join("")}</details>`};
+  const G=new Map();day.forEach(d=>{if(!G.has(d.comp))G.set(d.comp,[]);G.get(d.comp).push(d)});
+  const rows=[...G.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([lg,ms])=>{const tot=ms.length*6,hit=ms.reduce((n,d)=>n+HM.filter(([k])=>won[k](d)).length,0);
+    return `<details class="hl2"><summary><span class="hn1"><b>${lg}</b><small>${ms.length} match${ms.length>1?"es":""}</small></span><span class="hsc"><b>${hit}</b> of ${tot} happened</span></summary>${ms.map(one).join("")}</details>`}).join("");
   el.innerHTML=`<div class="card"><div class="lab" style="margin-top:0">${dl}</div>${day.length?`<p class="hbig"><b>${hit}</b> of ${tot} stats happened</p><p class="note" style="margin:0 0 4px">${day.length} finished matches. Before each match, every stat had a percentage from recent form. The table shows how often stats happened in each colour band on this day.</p>${tbl}<p class="note" style="margin:8px 0 0">Green stats have a higher percentage than amber, and amber higher than red, so they should happen more often.</p>`:'<div class="empty">No finished matches with enough data on this day. Pick another day above.</div>'}</div>
-  ${day.length?`<div class="card"><div class="lab" style="margin-top:0">Match by match</div><p class="note" style="margin:0 0 6px">Tap a match to see each stat, highest percentage first.</p>${rows}</div>`:""}
+  ${day.length?`<div class="card"><div class="lab" style="margin-top:0">By league</div><p class="note" style="margin:0 0 6px">Tap a league to see its matches. Tap a match to see each stat, highest percentage first.</p>${rows}</div>`:""}
   <p class="note">Statistics only. Percentages come from each team's recent games before the match, and past results do not guarantee future ones.</p>`}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hb]");if(b){hBand=b.dataset.hb;renderHist()}});
 
