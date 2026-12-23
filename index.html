@@ -110,6 +110,7 @@ details.lg .card{margin:8px;border-radius:12px}
 #mp{max-height:42vh;overflow:auto;padding:0 14px 12px;border-top:1px solid var(--line)}#mp[hidden]{display:none}
 .si{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}.si button{background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
 .tr2{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;margin:10px 0}
+.tr2.hit{background:rgba(45,255,138,.15);border-color:rgba(45,255,138,.5);border-left-color:var(--green)}.tr2.miss{background:rgba(255,93,108,.14);border-color:rgba(255,93,108,.5);border-left-color:var(--red)}
 .tr2.a{border-left-color:var(--amber)}.tr2.r{border-left-color:var(--red)}
 .tr2 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tr2 .nm2{font-size:1.2rem;font-weight:800;line-height:1.15}.tr2 .nm2 small{display:block;color:var(--mute);font-weight:400;font-size:.78rem;margin-top:2px}
@@ -265,7 +266,7 @@ details.how{background:var(--panel2);border:1px solid var(--line);border-radius:
 
 <section id="trends" hidden>
 <h2>Top 5 Trends</h2>
-<p class="sub">The five strongest trends of the day, one per match, no more than two of the same type, with 10 or more games of data.</p>
+<p class="sub">Up to five of the strongest trends of the day. Only green trends (70% or more) are listed, one per match, no more than two of the same type, with 10 or more games of data.</p>
 <div class="dbar" data-bar></div>
 <div id="scs"></div>
 <div id="bk2"></div>
@@ -323,7 +324,7 @@ details.how{background:var(--panel2);border:1px solid var(--line);border-radius:
 <p class="gp"><b>Matches.</b> Every game on the day you pick. Slide the date strip to change day. Each card shows both teams' form and the strongest stats. Tap a card to open the match page. Tap the star to save the game.</p>
 <p class="gp"><b>Match page.</b> The full picture for one game: form, scores, every stat with its percentage, and league tables. Use Overall, Home form and Away form, and Last 5 or Last 10, to see how each team does at home or away.</p>
 <p class="gp"><b>Live.</b> Games happening now, once a live feed is switched on.</p>
-<p class="gp"><b>Trends.</b> The five strongest stat trends of the day, each with the evidence behind it. If fewer than five pass our strict rules, the next best fill the list and we say so. Tap Add to combo to collect trends.</p>
+<p class="gp"><b>Trends.</b> Up to five of the strongest stat trends of the day, each with the evidence behind it. Only green trends (70% or more) are listed, so some days have fewer than five. Tap Add to combo to collect trends.</p>
 <p class="gp"><b>Combo.</b> Add trends from different games and see a rough figure for how often they have all happened together. It multiplies the percentages, so it is only a guide. Tap Save combo to keep it in Favourites.</p>
 <p class="gp"><b>History.</b> Pick a past day and see every finished match, every stat, and whether it happened (green tick) or did not (red cross). Tap a match to open its stats.</p>
 <p class="gp"><b>Filters.</b> Choose a stat, a league and a minimum percentage to find exactly what you want.</p>
@@ -499,7 +500,7 @@ function evid(d,k){if(k=="c95"||!won[k]||!d.hv||!d.av)return null;const H=d.hv,A
 function pickRow0(d,k,alt){const p=d.p[k],r=res3(d,k),q=key(d,k),lk=locked(d),e=evid(d,k),c=conf(p);
   const bar=(who,n,m,w)=>`<div class="ln"><span>${who} <small style="color:var(--mute)">${w}</small></span><b>${n} of ${m}</b></div><div class="bar"><i style="width:${m?Math.round(n/m*100):0}%"></i></div>`;
   return `<div class="card ${alt?"alt":""}"><div class="hd"><span>${d.comp}, ${d.score?"FT "+d.score[0]+"-"+d.score[1]:kot(d)}</span></div>${tm(d)}
-  <div class="tr2 ${c}"><div class="top"><div class="nm2">${L[k]}<small class="${r}">${r=="hit"?"\u2713 It happened":r=="miss"?"\u2717 It did not happen":"Trend from the last "+d.n+" games each"}</small></div><div class="pc">${p}%</div></div>
+  <div class="tr2 ${c} ${r}"><div class="top"><div class="nm2">${L[k]}<small class="${r}">${r=="hit"?"\u2713 It happened":r=="miss"?"\u2717 It did not happen":"Trend from the last "+d.n+" games each"}</small></div><div class="pc">${p}%</div></div>
   ${e?`<div class="ev">${bar(d.h,e.h,e.hn,"at home")}${bar(d.a,e.a,e.an,"away")}<p class="note" style="margin:8px 0 0">How often this happened in each team's recent home and away games.</p></div>`:""}
   ${lk?`<p class="note" style="margin:10px 0 0">${d.score?"Finished "+d.score[0]+"-"+d.score[1]:"Kicked off"}</p>`:`<button class="addbig" data-add="${q}" aria-pressed="${mix.has(q)}">${mix.has(q)?"\u2713 In your combo":"+ Add to combo"}</button>`}</div>
   <p class="why">${why(d,k)}</p><button class="lnk" data-md="${d.i}">Match details &rsaquo;</button>${d.n<10?`<div class="warn">Limited data: ${d.n} recent games</div>`:""}</div>`}
@@ -552,9 +553,9 @@ function detail(i){const d=D.find(x=>x.i==i);if(!d)return;curDetail=i;
 function bankPicks(ms){const pool=["o15","btts","o25","hw","aw"],c=[],used={},seen=new Set(),pk=[];
   ms.filter(d=>d.n>=10).forEach(d=>pool.forEach(k=>c.push([d,k])));
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
-  for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i)||(used[k]||0)>=2||d.p[k]<65)continue;seen.add(d.i);used[k]=(used[k]||0)+1;pk.push([d,k])}
+  for(const [d,k] of c){if(pk.length==5)break;if(seen.has(d.i)||(used[k]||0)>=2||d.p[k]<70)continue;seen.add(d.i);used[k]=(used[k]||0)+1;pk.push([d,k])}
   return pk}
-function bankFill(ms){const pk=bankPicks(ms),strict=pk.length,sk=new Set(pk.map(([d,k])=>d.i+k));if(strict>=5)return{pk,strict,sk};
+function bankFill(ms){const pk=bankPicks(ms),strict=pk.length,sk=new Set(pk.map(([d,k])=>d.i+k));return{pk,strict,sk};
   const seen=new Set(pk.map(([d])=>d.i)),c=[];ms.filter(d=>d.n>=10&&!locked0(d)||d.n>=10).forEach(d=>["o15","btts","o25","hw","aw"].forEach(k=>{if(!seen.has(d.i)&&d.p[k]>=50)c.push([d,k])}));
   c.sort((x,y)=>y[0].p[y[1]]-x[0].p[x[1]]);
   for(const [d,k] of c){if(pk.length>=5)break;if(seen.has(d.i))continue;seen.add(d.i);pk.push([d,k])}
@@ -564,8 +565,8 @@ function bankers(){
   const bf=bankFill(mine()),pk=bf.pk,fin=pk.filter(([d])=>d.score),hit=fin.filter(([d,k])=>won[k](d)).length;
   let foot="";
   if(pk.length&&fin.length)foot=`<p class="note" style="margin:8px 0 0">${hit} of ${fin.length} finished matches: the trend happened.</p>`;
-  const fillNote=pk.length&&bf.strict<pk.length?`<p class="note" style="margin:0 0 8px">${bf.strict?"Only "+bf.strict+" trend"+(bf.strict>1?"s":"")+" passed":"No trends passed"} our strict rules on this date (65% or more, and no more than two of the same stat). The ones marked "Next best" fill the list, so treat them with a little more caution. All are ordered from the highest percentage to the lowest.</p>`:"";
-  $("bk2").innerHTML=!pk.length?'<div class="empty">No trends meet the rules on this date.</div>':fillNote+pk.map(([d,k],n)=>(bf.sk&&!bf.sk.has(d.i+k)?'<p class="nbt">Next best</p>':"")+pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);}
+  const fillNote=pk.length&&pk.length<5?`<p class="note" style="margin:0 0 8px">Only ${pk.length} trend${pk.length>1?"s":""} reached green (70% or more) on this date, so that is all we list. Trends are ordered from the highest percentage to the lowest.</p>`:"";
+  $("bk2").innerHTML=!pk.length?'<div class="empty">No trends reached green (70% or more) on this date.</div>':fillNote+pk.map(([d,k],n)=>(bf.sk&&!bf.sk.has(d.i+k)?'<p class="nbt">Next best</p>':"")+pickRow(d,k,false,pwl(d,n,FREE.bank))).join("")+(pk.some(([d],n)=>pwl(d,n,FREE.bank))?upc():foot);}
 function mixUI(){
   const it=[...mix.values()];$("mix").hidden=!it.length;
   document.querySelectorAll("[data-add]").forEach(b=>{const on=mix.has(b.dataset.add);b.setAttribute("aria-pressed",on);if(b.classList.contains("add"))b.textContent=on?"In combo":"Add to combo";if(b.classList.contains("addbig"))b.textContent=on?"\u2713 In your combo":"+ Add to combo"});
@@ -732,7 +733,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* ===== How-to hints on every page ===== */
 (function(){const H={
 matches:["Slide the date strip to pick a day. Each card shows both teams' recent form and the strongest stats for that game.","The coloured percentage is how often that stat happened in recent games: green 70% or more, amber 55 to 69%, red under 55%.","Tap a card to open the match page. Tap the star to save the game to Favourites."],
-trends:["These are the five strongest stat trends of the day, with the evidence shown under each one.","If fewer than five pass our strict rules, the next best fill the list and a note tells you.","Tap Add to combo to collect trends, then open the combo bar for a rough figure of how often they all happened together. You can save it to Favourites."],
+trends:["These are the strongest stat trends of the day (up to five), with the evidence shown under each one.","Only green trends (70% or more) are listed, so some days have fewer than five.","Tap Add to combo to collect trends, then open the combo bar for a rough figure of how often they all happened together. You can save it to Favourites."],
 history:["Pick a past day with the date strip to see how every stat did.","A green tick means it happened. A red cross means it did not.","Tap a match to open its stats, highest percentage first. The table shows how often stats in each colour happened that day."],
 filters:["Choose a stat, a league and a minimum percentage to find the games that match.","Raise the minimum percentage to see only the strongest trends. Tap a result to open the match page."],
 live:["Games that are being played now will show here once a live feed is switched on. Until then, use Matches for fixtures and results."],
