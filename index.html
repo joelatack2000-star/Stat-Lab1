@@ -90,7 +90,7 @@ details.lg .card{margin:8px;border-radius:12px}
 .fm .W{background:var(--green)}.fm .L{background:var(--red)}.fm .D{background:#7d8798}
 .fm small{color:var(--mute);margin-left:6px;font-size:.74rem}
 .cp{border:1px solid var(--line);background:var(--panel2);color:var(--green);border-radius:6px;padding:1px 7px;font:inherit;font-size:.68rem;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:middle}
-.why{color:var(--mute);font-size:.8rem;margin:8px 0 0;line-height:1.4}
+.why{color:var(--ink);font-size:.9rem;margin:12px 0 0;line-height:1.5;background:rgba(0,230,118,.09);border:1px solid rgba(0,230,118,.35);border-left:4px solid var(--green);border-radius:10px;padding:10px 12px}.why::before{content:'\1F4A1  Why these numbers';display:block;color:var(--green);font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .fin{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
 .fin b{font-size:1.5rem;letter-spacing:.06em}
 .tile.hit{border-color:var(--green);background:rgba(45,255,138,.16)}
@@ -206,6 +206,7 @@ a.add{display:inline-block;text-decoration:none}
 .hc{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.hc span{border:1px solid;border-radius:8px;padding:4px 7px;font-size:.76rem;font-weight:700}
 .hc .g{border-color:rgba(45,255,138,.5)}.hc .a{border-color:rgba(255,184,48,.55)}.hc .r{border-color:rgba(255,93,108,.5)}
 .hc .y{background:rgba(45,255,138,.14)}.hc .n{opacity:.62}.hc .n em{color:var(--red)}.hc .y em{color:var(--green)}.hc em{font-style:normal;margin-left:3px}
+.lg5{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);color:var(--mute);font-size:.7rem;font-weight:700;white-space:nowrap}
 .fm .fw{color:var(--green)}.fm .fd{color:var(--amber)}.fm .fl{color:var(--red)}.fm small b{font-weight:800}
 .lab.hy{color:var(--green)}.lab.hn{color:var(--red)}
 .tk{text-decoration:none;font-weight:900}.tile.hit .tk{color:var(--green)}.tile.miss .tk{color:var(--red)}
@@ -230,10 +231,13 @@ a.add{display:inline-block;text-decoration:none}
 .gp{margin:8px 0;line-height:1.45;font-size:.92rem}.gp .dotc{margin-right:8px}
 details.how{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0 12px;padding:0 12px}details.how summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:.86rem;color:var(--green);list-style:none}details.how summary::-webkit-details-marker{display:none}details.how p{margin:0 0 8px;font-size:.86rem;line-height:1.45;color:var(--ink)}details.how .more{display:block;padding-bottom:10px;font-size:.84rem;color:var(--green)}
 .nbt{margin:10px 0 -4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.xg{font-size:.8rem;color:var(--mute);margin:8px 0 0}.xg b{color:var(--ink)}
+.xr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:.88rem;align-items:center}.xr.xh{border-top:none;font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:700}.xr.xh small{text-transform:none;letter-spacing:0;font-weight:400}.xr span:not(.xl){text-align:center;font-weight:800}.xr .xl{font-weight:600;color:var(--mute)}.xr .xa{color:var(--green)}
 .wbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wb{background:rgba(255,184,48,.16);border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:4px 9px;font-size:.78rem;font-weight:800}.wx.bad{color:var(--ink)}.wn{margin:6px 0 0;font-size:.76rem;color:var(--mute)}
 .wx{font-size:.8rem;color:var(--mute);margin:8px 0 0}.wx:empty{display:none}.wx.bad{color:var(--amber)}.wx b{font-weight:700}.warn.dv{margin-top:8px}
 .scd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
 .scd b{font-size:.9rem}.scd small{color:var(--mute);margin-left:4px}.scd .sch{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
+.scdd{border-top:1px solid var(--line)}.scdd .scd{border-top:none;cursor:pointer;list-style:none}.scdd summary::-webkit-details-marker{display:none}.scv{color:var(--mute);margin-left:4px;transition:transform .15s}.scdd[open] .scv{transform:rotate(180deg)}.scl{padding:0 0 8px 8px;border-left:2px solid var(--line);margin:0 0 6px 4px}
 .scm{display:flex;align-items:center;gap:4px;flex:none}
 .sk{width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.72rem;font-weight:800;background:var(--panel2);color:var(--mute)}
 .sk.hit{background:rgba(45,255,138,.18);color:var(--green)}.sk.miss{background:rgba(255,93,108,.16);color:var(--red)}
@@ -319,10 +323,10 @@ details.how{background:var(--panel2);border:1px solid var(--line);border-radius:
 <p class="gp"><i class="dotc g"></i><b>Green</b> is 70% or more. It happened a lot recently.</p>
 <p class="gp"><i class="dotc a"></i><b>Amber</b> is 55 to 69%. It is mixed.</p>
 <p class="gp"><i class="dotc r"></i><b>Red</b> is under 55%. It did not happen very often.</p>
-<p class="gp">Form dots next to a team show its last results: <b style="color:var(--green)">W</b> win, <b style="color:var(--amber)">D</b> draw, <b style="color:var(--red)">L</b> loss, newest on the right.</p></div>
+<p class="gp">The W, D, L count next to a team only covers the games shown by the dots (its last 5 or 10), so it will not match the league table, which covers the whole season. Form dots show its last results: <b style="color:var(--green)">W</b> win, <b style="color:var(--amber)">D</b> draw, <b style="color:var(--red)">L</b> loss, newest on the right.</p></div>
 <div class="card"><div class="lab" style="margin-top:0">3. The pages, one by one</div>
 <p class="gp"><b>Matches.</b> Every game on the day you pick. Slide the date strip to change day. Each card shows both teams' form and the strongest stats. Tap a card to open the match page. Tap the star to save the game.</p>
-<p class="gp"><b>Match page.</b> The full picture for one game: form, scores, every stat with its percentage, and league tables. Use Overall, Home form and Away form, and Last 5 or Last 10, to see how each team does at home or away.</p>
+<p class="gp"><b>Match page.</b> The full picture for one game: form, scores, every stat with its percentage, and league tables. Use Overall, Home form and Away form, and Last 5 or Last 10, to see how each team does at home or away. Expected stats are averages worked out from both teams' recent games, and after full time they sit next to what actually happened.</p>
 <p class="gp"><b>Live.</b> Games happening now, once a live feed is switched on.</p>
 <p class="gp"><b>Trends.</b> Up to five of the strongest stat trends of the day, each with the evidence behind it. Only green trends (70% or more) are listed, so some days have fewer than five. Tap Add to combo to collect trends.</p>
 <p class="gp"><b>Combo.</b> Add trends from different games and see a rough figure for how often they have all happened together. It multiplies the percentages, so it is only a guide. Tap Save combo to keep it in Favourites.</p>
@@ -425,12 +429,12 @@ const sm=f=>{const w=f.filter(x=>x.w=="W").length,dd=f.filter(x=>x.w=="D").lengt
 const scs=f=>f.length?`<div class="fs">${f.map(x=>`<span class="${x.w}">${x.f}-${x.a}</span>`).join(" ")}</div>`:"";
 function tm(d){const ha=fm.mode=="ha",tp=d.tp||{},th=ha&&d.tph?d.tph:tp,ta=ha&&d.tpa?d.tpa:tp,ph=th[d.h]?" \u00b7 "+ord(th[d.h].pos)+(ha?" home":""):"",pa=ta[d.a]?" \u00b7 "+ord(ta[d.a].pos)+(ha?" away":""):"",[H,A]=fv(d);
   return `<div class="tm">${d.h} <button class="cp" data-cp="${d.h}">Copy</button><em>v</em>${d.a} <button class="cp" data-cp="${d.a}">Copy</button><button class="fv" data-fav="${fk(d)}" aria-pressed="${FAV.has(fk(d))}" aria-label="Save this game to favourites">${FAV.has(fk(d))?"\u2605 Saved":"\u2606 Save game"}</button></div>`+
-  `<div class="fm">${dots(H)}<small>${d.h}${ph} \u00b7 ${smc(H)}</small></div>${scs(H)}<div class="fm">${dots(A)}<small>${d.a}${pa} \u00b7 ${smc(A)}</small></div>${scs(A)}`}
+  `<div class="fm">${dots(H)}<small>${d.h}${ph} \u00b7 ${smc(H)} <span class="lg5">last ${H.length}${ha?" home":""} games</span></small></div>${scs(H)}<div class="fm">${dots(A)}<small>${d.a}${pa} \u00b7 ${smc(A)} <span class="lg5">last ${A.length}${ha?" away":""} games</span></small></div>${scs(A)}`}
 function scoreboard(d){if(!d.score)return"";const s=d.st||[],R=[];
   if(d.hc!=null&&d.ac!=null)R.push(["Corners",d.hc,d.ac]);if(s[0]!=null)R.push(["Shots",s[0],s[1]]);if(s[2]!=null)R.push(["On target",s[2],s[3]]);if(s[4]!=null)R.push(["Yellow cards",s[4],s[5]]);
   const hw=d.score[0]>d.score[1],aw=d.score[1]>d.score[0];
   const row=([l,a,b])=>{const t=(+a+ +b)||1,pa=Math.round(a/t*100),pb=100-pa;return `<div class="sbrow"><b class="${a>b?"lead":""}">${a}</b><div class="sm2"><span>${l}</span><div class="sbar"><i class="${a>b?"lead":""}" style="width:${pa}%"></i><i class="${b>a?"lead":""}" style="width:${pb}%"></i></div></div><b class="${b>a?"lead":""}">${b}</b></div>`};
-  return `<div class="sbd"><div class="sbt">Full time</div><div class="sbs"><span class="${hw?"w":""}">${d.h}</span><b>${d.score[0]}<i>-</i>${d.score[1]}</b><span class="${aw?"w":""}">${d.a}</span></div>${R.length?`<div class="srs">${R.map(row).join("")}</div>`:""}</div>`}
+  return `<div class="sbd"><div class="sbt">Full time</div><div class="sbs"><span class="${hw?"w":""}">${d.h}</span><b>${d.score[0]}<i>-</i>${d.score[1]}</b><span class="${aw?"w":""}">${d.a}</span></div>${(()=>{const e=expStats(d);return e&&e.g?`<div class="xg" style="text-align:center;margin:-4px 0 8px">Expected goals from averages: <b>${f1(e.g[0])} \u2013 ${f1(e.g[1])}</b></div>`:""})()}${R.length?`<div class="srs">${R.map(row).join("")}</div>`:""}</div>`}
 function statline(d){if(!d.score)return"";const s=d.st||[],p=[];if(d.hc!=null&&d.ac!=null)p.push(`Corners ${d.hc}-${d.ac}`);if(s[0]!=null)p.push(`Shots ${s[0]}-${s[1]}`);if(s[2]!=null)p.push(`On target ${s[2]}-${s[3]}`);if(s[4]!=null)p.push(`Yellows ${s[4]}-${s[5]}`);return p.length?`<div class="stl">${p.join(" \u00b7 ")}</div>`:""}
 function tile(d,k,lab){const p=d.p[k],q=key(d,k),r=res3(d,k),lk=locked(d);return `<button class="tile ${conf(p)} ${r}" ${lk?"disabled":`data-add="${q}" aria-pressed="${mix.has(q)}"`}><span class="tl"><i class="dot"></i>${lab}${r=="hit"?" <u class=\"tk\">\u2713</u>":r=="miss"?" <u class=\"tk\">\u2717</u>":""}</span><b>${p}%</b></button>`}
 const liveNow=d=>{if(d.score)return false;const t=koInst(d);return t!=null&&Date.now()>=t&&Date.now()<t+135*60000};
@@ -492,7 +496,7 @@ function h2h(d){const m=hist(store.res,d.h,d.day,d.dv).filter(r=>(r[2]==d.h&&r[3
 function restOf(d){if(d.score)return"";const o=[];[d.h,d.a].forEach(t=>{const g=hist(store.res,t,d.day,d.dv);if(!g.length)return;const days=Math.round((d.day-g[g.length-1][0])/864e5);if(days>=1&&days<=3)o.push(`${t} last played ${days} day${days>1?"s":""} before this game`)});
   return o.length?`<div class="warn">\u23f1 Short rest: ${o.join("; ")} (based on the league games we have).</div>`:""}
 function card0(d){const r=best(d),fin=d.score?`<div class="fin"><span class="hd">Full time</span><b>${d.score[0]} - ${d.score[1]}</b></div>`:"";
-  return `<div class="card"><div class="hd"><span>${d.comp}</span>${hdr(d)}</div>${tm(d)}${scoreboard(d)}${(d.score||d.day<T0())?tipsRow(d):""}<div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.score?recap(d):""}${more(d)}<p class="why">${why(d,r)}</p>${notes(d)}${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}<button class="lnk" data-md="${d.i}">Match details &rsaquo;</button></div>`}
+  return `<div class="card"><div class="hd"><span>${d.comp}</span>${hdr(d)}</div>${tm(d)}${scoreboard(d)}${(d.score||d.day<T0())?tipsRow(d):""}<div class="tiles">${tile(d,"btts","BTTS")}${tile(d,"o25","Over 2.5")}${tile(d,r,rl[r]+" result")}</div>${d.score?recap(d):""}${more(d)}<p class="why">${why(d,r)}</p>${expLine(d)}${notes(d)}${d.n<10?`<div class="warn">Limited data: only ${d.n} recent games for one side. Treat with caution.</div>`:`<div class="ok">Based on ${d.n} recent games each</div>`}<button class="lnk" data-md="${d.i}">Match details &rsaquo;</button></div>`}
 const pickRow=(d,k,alt,lk)=>wrap(pickRow0(d,k,alt),lk);
 function evid(d,k){if(k=="c95"||!won[k]||!d.hv||!d.av)return null;const H=d.hv,A=d.av;if(!H.length||!A.length)return null;
   const hit=(rows,home)=>rows.filter(x=>{try{return won[k]({score:home?[x.f,x.a]:[x.a,x.f]})}catch(e){return false}}).length;
@@ -545,7 +549,7 @@ function detail(i){const d=D.find(x=>x.i==i);if(!d)return;curDetail=i;
   const TB=[["all","Overall"],["h","Home form"],["a","Away form"]].map(([v,t])=>`<button class="chip" data-tbv="${v}" aria-pressed="${tbm.v==v}">${t}</button>`).join("")+[[5,"Last 5"],[10,"Last 10"]].map(([n,t])=>`<button class="chip" data-tbn="${n}" aria-pressed="${tbm.n==n}">${t}</button>`).join("");
   const s=d.st||[],sr=(l,a,b)=>a!=null&&b!=null?`<div class="rs"><span>${l}</span><b>${a} - ${b}</b></div>`:"";
   const stats=d.score?`<div class="card"><div class="lab" style="margin-top:0">Match stats</div>${sr("Goals",d.score[0],d.score[1])}${sr("Corners",d.hc,d.ac)}${sr("Shots",s[0],s[1])}${sr("Shots on target",s[2],s[3])}${sr("Yellow cards",s[4],s[5])}${sr("Red cards",s[6],s[7])}</div>`:"";
-  $("mb").innerHTML=`<h2>${d.h} v ${d.a}</h2><p class="sub">${d.comp}, ${d.score?"Full time "+d.score[0]+"-"+d.score[1]:dl(d.day)+(d.ko?" "+kot(d):"")}</p>${card0(d).replace(/<button class="lnk"[^>]*>[^<]*<\/button>/,"")}${h2h(d)}<div class="chips" id="fmd">${FMB()}</div>${stats}
+  $("mb").innerHTML=`<h2>${d.h} v ${d.a}</h2><p class="sub">${d.comp}, ${d.score?"Full time "+d.score[0]+"-"+d.score[1]:dl(d.day)+(d.ko?" "+kot(d):"")}</p>${card0(d).replace(/<button class="lnk"[^>]*>[^<]*<\/button>/,"")}${expCard(d)}${h2h(d)}<div class="chips" id="fmd">${FMB()}</div>${stats}
   <div class="card"><div class="tm">${d.h} <button class="cp" data-cp="${d.h}">Copy</button></div><p class="note" style="margin:2px 0">${ha?"Home games only":"All games"}, newest first</p>${rowf(form(d.h,"h"))}</div>
   <div class="card"><div class="tm">${d.a} <button class="cp" data-cp="${d.a}">Copy</button></div><p class="note" style="margin:2px 0">${ha?"Away games only":"All games"}, newest first</p>${rowf(form(d.a,"a"))}</div>
   <div class="card"><div class="lab" style="margin-top:0">${d.comp} table</div><div class="chips" style="margin-bottom:8px">${TB}</div><p class="note" style="margin:0 0 8px">${sum(hT,d.h,"home")}<br>${sum(aT,d.a,"away")}</p><p class="note" style="margin:0 0 4px">${tv=="h"?"Home games only":tv=="a"?"Away games only":"All games"}${tbm.n?", last "+tbm.n+" for each team":", whole season"}. Your two teams are highlighted.</p><table class="tb"><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${rows}</table></div>`;
@@ -692,7 +696,7 @@ function renderScorecard(){const el=$("sc");if(!el)return;
     tp=today.picks.map(prow).join("")+`<p class="note" style="margin:8px 0 0">${ts.h} of ${today.picks.length} happened so far</p>`}
   const gap=st.avg-st.rate,n=st.set.length;
   const rel=n?`Average predicted <b>${st.avg.toFixed(0)}%</b> against an actual rate of <b>${st.rate.toFixed(0)}%</b> across ${n} settled trends. ${Math.abs(gap)<3?"The percentages were close to what happened.":"The percentages ran "+Math.abs(gap).toFixed(0)+" points "+(gap>0?"higher":"lower")+" than the actual rate."}`:"No settled trends yet, so there is nothing to compare.";
-  const drow=d=>`<div class="scd"><div><b>${dl(d.r.day)}</b>${d.r.rb?"<small>rebuilt</small>":""}<span class="sch">${d.h} of ${d.r.picks.length} happened${d.done?"":" ("+(d.r.picks.length-d.s)+" pending)"}</span></div><div class="scm">${d.r.picks.map(p=>`<i class="sk ${p.st||""}">${p.st=="hit"?"\u2713":p.st=="miss"?"\u2717":"\u2022"}</i>`).join("")}</div></div>`;
+  const drow=d=>`<details class="scdd"><summary class="scd"><div><b>${dl(d.r.day)}</b>${d.r.rb?"<small>rebuilt</small>":""}<span class="sch">${d.h} of ${d.r.picks.length} happened${d.done?"":" ("+(d.r.picks.length-d.s)+" pending)"} \u00b7 tap to see</span></div><div class="scm">${d.r.picks.map(p=>`<i class="sk ${p.st||""}">${p.st=="hit"?"\u2713":p.st=="miss"?"\u2717":"\u2022"}</i>`).join("")}<span class="scv">\u25be</span></div></summary><div class="scl">${d.r.picks.slice().sort((x,y)=>y.p-x.p).map(p=>`<div class="scp"><div><b>${p.h} v ${p.a}</b><small>${p.c} \u00b7 ${L[p.k]} \u00b7 ${p.p}%</small></div>${chip(p)}</div>`).join("")}</div></details>`;
   const allDays=st.days.filter(d=>d.r.day<t0||demo).slice().reverse(),days=scAll?allDays:allDays.slice(0,10);
   const sel=(demo?recs.concat(today?[today]:[]):recs).find(r=>r.day==curDay),sd=sel?scStats([sel]).days[0]:null,sdl=dl(curDay);
   let sv="-",sn="No saved trends for this day";
@@ -732,7 +736,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* ===== How-to hints on every page ===== */
 (function(){const H={
-matches:["Slide the date strip to pick a day. Each card shows both teams' recent form and the strongest stats for that game.","The coloured percentage is how often that stat happened in recent games: green 70% or more, amber 55 to 69%, red under 55%.","Tap a card to open the match page. Tap the star to save the game to Favourites."],
+matches:["Slide the date strip to pick a day. Each card shows both teams' recent form and the strongest stats for that game.","The coloured percentage is how often that stat happened in recent games: green 70% or more, amber 55 to 69%, red under 55%.","The dots and the W, D, L count next to each team cover only its last 5 (or 10) games, so they will not match the full-season league table position.","Tap a card to open the match page. Tap the star to save the game to Favourites."],
 trends:["These are the strongest stat trends of the day (up to five), with the evidence shown under each one.","Only green trends (70% or more) are listed, so some days have fewer than five.","Tap Add to combo to collect trends, then open the combo bar for a rough figure of how often they all happened together. You can save it to Favourites."],
 history:["Pick a past day with the date strip to see how every stat did.","A green tick means it happened. A red cross means it did not.","Tap a match to open its stats, highest percentage first. The table shows how often stats in each colour happened that day."],
 filters:["Choose a stat, a league and a minimum percentage to find the games that match.","Raise the minimum percentage to see only the strongest trends. Tap a result to open the match page."],
@@ -742,6 +746,30 @@ Object.keys(H).forEach(id=>{const sec=document.getElementById(id);if(!sec)return
  const d=document.createElement("details");d.className="how";d.innerHTML='<summary>\u24d8 How to use this page</summary>'+H[id].map(t=>"<p>"+t+"</p>").join("")+'<a class="more" href="#guide">Open the full guide</a>';h.insertAdjacentElement("afterend",d)})})();
 document.addEventListener("click",e=>{if(e.target.id!="fbsend")return;const t=($("fbt").value||"").trim();if(!t){$("fbn").textContent="Type your suggestion first.";return}
   location.href="mailto:statlab@gmail.com?subject="+encodeURIComponent("STAT LAB suggestion")+"&body="+encodeURIComponent(t);$("fbn").textContent="If your email app did not open, send your message to statlab@gmail.com."});
+
+/* ===== Expected stats from averages (not a prediction) ===== */
+const EXK=[["g","Goals"],["c","Corners"],["s","Shots"],["t","On target"],["y","Yellow cards"]];
+const EXC={};
+function expStats(d){if(EXC[d.i]!==undefined)return EXC[d.i];
+  const H=hist(store.res,d.h,d.day,d.dv).filter(r=>r[2]==d.h).slice(-10),A=hist(store.res,d.a,d.day,d.dv).filter(r=>r[3]==d.a).slice(-10);
+  const ok=r=>r[8]&&r[8].length>=6&&(r[8][0]+r[8][1])>0;
+  const get={g:(r,h)=>h?[r[4],r[5]]:[r[5],r[4]],c:(r,h)=>h?[r[6],r[7]]:[r[7],r[6]],s:(r,h)=>h?[r[8][0],r[8][1]]:[r[8][1],r[8][0]],t:(r,h)=>h?[r[8][2],r[8][3]]:[r[8][3],r[8][2]],y:(r,h)=>h?[r[8][4],r[8][5]]:[r[8][5],r[8][4]]};
+  const out={};
+  for(const [k] of EXK){const need=k=="g"?()=>true:k=="c"?r=>r[6]!=null&&r[7]!=null:ok;
+    const hr=H.filter(need),ar=A.filter(need);if(hr.length<5||ar.length<5){continue}
+    const av=(rows,home,i)=>rows.reduce((n,r)=>n+(+get[k](r,home)[i]||0),0)/rows.length;
+    const hf=av(hr,true,0),ha=av(hr,true,1),af=av(ar,false,0),aa=av(ar,false,1);
+    out[k]=[(hf+aa)/2,(af+ha)/2]}
+  return EXC[d.i]=Object.keys(out).length?out:null}
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+function expLine(d){if(d.score)return"";const e=expStats(d);if(!e||!e.g)return"";
+  return `<div class="xg">Expected from averages: goals <b>${f1(e.g[0])} \u2013 ${f1(e.g[1])}</b>${e.c?`, corners <b>${f1(e.c[0])} \u2013 ${f1(e.c[1])}</b>`:""}</div>`}
+function expCard(d){const e=expStats(d);if(!e)return"";const act=d.score?{g:d.score,c:d.hc!=null?[d.hc,d.ac]:null,s:d.st?[d.st[0],d.st[1]]:null,t:d.st?[d.st[2],d.st[3]]:null,y:d.st?[d.st[4],d.st[5]]:null}:null;
+  const rows=EXK.filter(([k])=>e[k]).map(([k,l])=>{const a=act&&act[k]&&act[k][0]!=null?act[k]:null;
+    return `<div class="xr"><span class="xl">${l}</span><span class="xe">${f1(e[k][0])} \u2013 ${f1(e[k][1])}</span>${act?`<span class="xa">${a?a[0]+" \u2013 "+a[1]:"-"}</span>`:""}</div>`}).join("");
+  return `<div class="card"><div class="lab" style="margin-top:0">${act?"Expected vs actual":"Expected stats"}</div>
+  <p class="note" style="margin:0 0 6px">Worked out from averages: the home side's last 10 home games and the away side's last 10 away games, how much each scores and concedes. It is a statistical guide, not a prediction or a guarantee.</p>
+  <div class="xr xh"><span class="xl"></span><span class="xe">Expected<br><small>${d.h} \u2013 ${d.a}</small></span>${act?`<span class="xa">Actual<br><small>${d.h} \u2013 ${d.a}</small></span>`:""}</div>${rows}</div>`}
 function dform(d,seed){let x=(d.i+1)*977+seed*131;const rnd=()=>(x=(x*16807)%2147483647)/2147483647,t=T0(),o=[],home=seed==1||seed==3,pw=home?d.p.hw:d.p.aw;
   for(let i=0;i<10;i++){const r=rnd()*100,w=r<pw?"W":r<pw+d.p.dr?"D":"L",bt=rnd()*100<d.p.btts,big=rnd()*100<d.p.o25;
     let f,a;if(w=="D"){[f,a]=bt?(big?[2,2]:[1,1]):[0,0]}else{const [u,v]=bt?[2,1]:(big?[3,0]:[1,0]);[f,a]=w=="W"?[u,v]:[v,u]}
