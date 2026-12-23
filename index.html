@@ -226,6 +226,7 @@ a.add{display:inline-block;text-decoration:none}
 .hr{display:grid;grid-template-columns:18px 1fr 44px 118px;align-items:center;padding:6px 0;font-size:.85rem;border-top:1px dashed var(--line)}.hr:first-of-type{margin-top:8px}.hr .hp{font-weight:800;text-align:right}.hr .hv{text-align:right;font-weight:800;font-size:.8rem}.hr.y .hv{color:var(--green)}.hr.n .hv{color:var(--red)}
 .gp{margin:8px 0;line-height:1.45;font-size:.92rem}.gp .dotc{margin-right:8px}
 details.how{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:8px 0 12px;padding:0 12px}details.how summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:.86rem;color:var(--green);list-style:none}details.how summary::-webkit-details-marker{display:none}details.how p{margin:0 0 8px;font-size:.86rem;line-height:1.45;color:var(--ink)}details.how .more{display:block;padding-bottom:10px;font-size:.84rem;color:var(--green)}
+.wbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wb{background:rgba(255,184,48,.16);border:1px solid var(--amber);color:var(--amber);border-radius:8px;padding:4px 9px;font-size:.78rem;font-weight:800}.wx.bad{color:var(--ink)}.wn{margin:6px 0 0;font-size:.76rem;color:var(--mute)}
 .wx{font-size:.8rem;color:var(--mute);margin:8px 0 0}.wx:empty{display:none}.wx.bad{color:var(--amber)}.wx b{font-weight:700}.warn.dv{margin-top:8px}
 .scd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
 .scd b{font-size:.9rem}.scd small{color:var(--mute);margin-left:4px}.scd .sch{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
@@ -466,11 +467,19 @@ async function wxFor(d){const city=CITY[d.h];if(!city)return null;const cc=CCODE
 function wxText(x){const c=x.c;let ic="\u2600\ufe0f",tx="Dry and clear";
   if(c==1||c==2){ic="\u26c5";tx="Partly cloudy"}else if(c==3){ic="\u2601\ufe0f";tx="Cloudy"}else if(c==45||c==48){ic="\ud83c\udf2b\ufe0f";tx="Fog"}
   else if((c>=51&&c<=67)||(c>=80&&c<=82)){ic="\ud83c\udf27\ufe0f";tx=(c>=63||c>=81)?"Heavy rain":"Rain"}else if((c>=71&&c<=77)||c==85||c==86){ic="\u2744\ufe0f";tx="Snow"}else if(c>=95){ic="\u26c8\ufe0f";tx="Thunderstorm"}
-  let warn="";if(x.w>=35){ic="\ud83d\udca8";warn="Strong wind"}else if(c>=95||(c>=71&&c<=77)||c==85||c==86)warn=tx;else if(x.mm>=2||c==65||c==82||c==67)warn="Heavy rain";else if(x.t<=0)warn="Freezing";
-  return {ic,line:`${ic} ${tx}, ${x.t}\u00b0C, wind ${x.w} km/h${x.p!=null&&x.p>=40?", "+x.p+"% chance of rain":""}`,warn}}
+  else if(x.t>=26){ic="\u2600\ufe0f";tx="Hot and sunny"}
+  const W=[];
+  if(c>=95)W.push(["\u26c8\ufe0f","Thunderstorm"]);
+  if((c>=71&&c<=77)||c==85||c==86)W.push(["\u2744\ufe0f","Snow"]);
+  if(x.mm>=2||c==65||c==67||c==82)W.push(["\ud83c\udf27\ufe0f","Heavy rain"]);
+  if(x.w>=35)W.push(["\ud83d\udca8","Strong wind"]);
+  if(x.t>=30)W.push(["\ud83e\udd75","Very hot"]);
+  if(c==45||c==48)W.push(["\ud83c\udf2b\ufe0f","Fog"]);
+  if(x.w>=35&&c<95)ic="\ud83d\udca8";
+  return {ic,line:`${ic} ${tx}, ${x.t}\u00b0C, wind ${x.w} km/h${x.p!=null&&x.p>=40?", "+x.p+"% chance of rain":""}`,W}}
 async function fillWx(){const els=[...document.querySelectorAll("[data-wx]:not([data-done])")].slice(0,12);
   for(const el of els){el.dataset.done="1";const d=D.find(x=>String(x.i)==el.dataset.wx);if(!d||d.score)continue;
-    try{const x=await wxFor(d);if(!x)continue;const w=wxText(x);el.innerHTML=`<span>${w.line}</span>`+(w.warn?`<b> \u00b7 ${w.warn} may affect play</b>`:"");el.classList.add(w.warn?"bad":"ok")}catch(e){}}}
+    try{const x=await wxFor(d);if(!x)continue;const w=wxText(x);el.innerHTML=`<span>${w.line}</span>`+(w.W.length?`<div class="wbs">${w.W.map(([i,t])=>`<span class="wb">\u26a0 ${i} ${t}</span>`).join("")}</div><p class="wn">Extreme weather can change how a game plays, so treat the percentages with extra care.</p>`:"");el.classList.add(w.W.length?"bad":"ok")}catch(e){}}}
 new MutationObserver(()=>{clearTimeout(wxT);wxT=setTimeout(fillWx,200)}).observe(document.body,{childList:true,subtree:true});
 function h2h(d){const m=hist(store.res,d.h,d.day,d.dv).filter(r=>(r[2]==d.h&&r[3]==d.a)||(r[2]==d.a&&r[3]==d.h)).slice(-5);if(!m.length)return"";
   let hw=0,aw=0,dr=0;m.forEach(r=>{const hg=r[2]==d.h?r[4]:r[5],ag=r[2]==d.h?r[5]:r[4];hg>ag?hw++:hg<ag?aw++:dr++});
